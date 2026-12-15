@@ -85,7 +85,7 @@ roadMap('nor_gl',t=>{ground.material.normalMap=t;ground.material.normalScale.set
 roadMap('rough',t=>{ground.material.roughnessMap=t;ground.material.roughness=.88});
 const surfaces={concrete:[],brick:[]}, parkedCars=[], buildings=[], streetFx={}, detailMeshes=new Map();
 for(let z=-45;z<=45;z+=10){
- detail(.12,.025,4,0xc6b36f,0,.02,z);
+ detail(.12,.025,4,0xa0915a,0,.02,z);
  for(const side of [-1,1]) {
  const st=z>=8, dep=z<-22, x=side*(st?20:21), h=st?13+rnd()*10:dep?6+rnd()*6:5+rnd()*3;
  const palette=st?[0x77767c,0x596c76,0x637181]:dep?[0x344464,0x4f5b71,0x5c526d]:[0x7e5e45,0x625143,0x544e50];
@@ -122,7 +122,7 @@ for(const x of [-5.9,5.9])for(const z of [-25,-37]){solid(.63,1,.63,0x3a4873,x,.
 // Street dressing: wet asphalt patches, manholes, trash, cones, barricades, dumpsters,
 // sagging power cables and lit lamp heads that feed the bloom pass.
 {
- const wet=new T.MeshStandardMaterial({color:0x4a5459,roughness:.05,metalness:.3,transparent:true,opacity:.5,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1});
+ const wet=new T.MeshStandardMaterial({color:0x3a4348,roughness:.04,metalness:.35,transparent:true,opacity:.32,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1});
  for(const [x,z,a,b,r] of [[-3,31,2.3,1.3,.3],[4.6,22,1.7,.9,1.1],[-1.6,9,2.7,1.2,.2],[3.1,-5,1.9,1.1,2],[-4.1,-21,2.5,1.4,.8],[2.2,-33,1.8,1,1.6],[-2.6,40,1.5,.8,.5],[6.4,4,1.3,.7,2.4],[-7.8,-12,1.6,.8,1.3]]){
    const m=new T.Mesh(new T.CircleGeometry(1,28),wet);m.rotation.set(-Math.PI/2,0,r);m.scale.set(a,b,1);m.position.set(x,-.018,z);m.receiveShadow=true;scene.add(m)}
  const iron=new T.MeshStandardMaterial({color:0x2a2622,metalness:.8,roughness:.55});
@@ -134,7 +134,7 @@ for(const x of [-5.9,5.9])for(const z of [-25,-37]){solid(.63,1,.63,0x3a4873,x,.
  const boxes=[];for(let i=0;i<14;i++){const side=rnd()>.5?1:-1;boxes.push([side*(8.4+rnd()*1.3),.16,rnd()*86-43,.42+rnd()*.3,.3+rnd()*.15,.38+rnd()*.3,rnd()*6])}
  scatter(new T.BoxGeometry(1,1,1),new T.MeshStandardMaterial({color:0x8a6a45,roughness:.95}),boxes);
  const paper=[];for(let i=0;i<60;i++)paper.push([rnd()*18-9,.003,rnd()*88-44,.18+rnd()*.2,.004,.22+rnd()*.2,rnd()*6]);
- scatter(new T.BoxGeometry(1,1,1),new T.MeshStandardMaterial({color:0xc9c3b4,roughness:1}),paper,false);
+ scatter(new T.BoxGeometry(1,1,1),new T.MeshStandardMaterial({color:0x8e8a81,roughness:1}),paper.slice(0,28).map(q=>(q[3]*=.6,q[5]*=.6,q)),false);
  const cone=new T.Group(),coneMat=new T.MeshStandardMaterial({color:0xe2561c,roughness:.5});
  const coneSpots=[[-8.3,41],[-8.9,40.2],[8.2,6.5],[8.6,7.6],[-8.4,-18],[8.3,-30.5],[-3.9,-44],[3.9,-44]];
  for(const [x,z] of coneSpots){const c=new T.Group();c.position.set(x,0,z);const k=new T.Mesh(new T.ConeGeometry(.17,.55,14),coneMat);k.position.y=.3;k.castShadow=true;c.add(k);const band=new T.Mesh(new T.CylinderGeometry(.105,.125,.08,14),mat(0xf4f1ea));band.position.y=.34;c.add(band);const foot=new T.Mesh(new T.BoxGeometry(.42,.035,.42),mat(0x1d1d1d));foot.position.y=.018;c.add(foot);scene.add(c)}
@@ -160,7 +160,7 @@ function decorateStreet(){
  const t=new T.TextureLoader(),set=(file,slot,group,color)=>{
   t.load('./assets/'+file,tex=>{tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.repeat.set(4,3);tex.colorSpace=color?T.SRGBColorSpace:T.NoColorSpace;tex.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());for(const m of surfaces[group]){m[slot]=tex;if(slot==='normalMap')m.normalScale.setScalar(.8);m.needsUpdate=true}},undefined,()=>{});
  };
- set('concrete_wall_008-diff.jpg','map','concrete',true);set('concrete_wall_008-nor_gl.jpg','normalMap','concrete',false);set('brick_wall_001-nor_gl.jpg','normalMap','brick',false);
+ set('concrete_wall_008-diff.jpg','map','concrete',true);t.load('./assets/concrete_wall_008-diff.jpg',tex=>{const walk=detailMeshes.get(0x89858a);if(!walk)return;tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.repeat.set(1.5,5);tex.colorSpace=T.SRGBColorSpace;walk.material=walk.material.clone();walk.material.map=tex;walk.material.color.set(0xc9c6c0);walk.material.needsUpdate=true},undefined,()=>{});set('concrete_wall_008-nor_gl.jpg','normalMap','concrete',false);set('brick_wall_001-nor_gl.jpg','normalMap','brick',false);
 }
 
 // Daylight pass: a photographed partly-cloudy sky (Poly Haven HDRI) drives the background
@@ -188,7 +188,7 @@ async function loadFacades(){
  const face=(set,w,h)=>{const m=new T.MeshStandardMaterial({roughness:1,metalness:set.metal?1:0});for(const [slot,t] of [['map',set.map],['normalMap',set.normal],['roughnessMap',set.rough],['metalnessMap',set.metal]]){if(!t)continue;const c=t.clone();c.repeat.set(w/13,h/13);c.offset.set(Math.random(),0);c.needsUpdate=true;m[slot]=c}if(m.normalMap)m.normalScale.setScalar(1.1);return m};
  for(const b of buildings){const set=b.st?sets.Facade018A:sets.Facade020A;if(!set)continue;const side=face(set,9,b.h),end=face(set,13,b.h);b.mesh.material=[side,side,roof,roof,end,end]}
  // The photo facades already contain windows, so hide the procedural window boxes on towers.
- if(sets.Facade018A)for(const c of [0x9e825e,0x203745,0x9caaa9])if(detailMeshes.has(c))detailMeshes.get(c).visible=false;
+ if(sets.Facade018A)for(const c of [0x9e825e,0x203745,0x9caaa9,0x577980,0x263d4d])if(detailMeshes.has(c))detailMeshes.get(c).visible=false;
 }
 async function loadProps(){
  try{
@@ -779,6 +779,8 @@ function shoot(){
 }
 const bodyBox=new T.Box3();let hitHead=false,moveSpeed=0;
 const portraitLight=new T.PointLight(0xffe6c7,12,4.5,2);portraitLight.position.set(.65,1.95,36.9);scene.add(portraitLight);
+// Review-only photo mode: ?shot=1..6 frames fixed views from the menu so builds can be inspected without mouse capture.
+const reviewShot=[null,[[1.4,1.9,41],[0,2.4,18]],[[-7,1.7,31],[7,3.5,12]],[[3.5,2.1,-1],[-3,1.4,-16]],[[0,2.3,-14],[0,2.2,-42]],[[7,1.6,21],[20,11,23]],[[-3,1.75,12],[-9.5,1.2,22]]][Number(new URLSearchParams(location.search).get('shot'))]||null;if(reviewShot)$('screen').style.display='none';
 function clockText(){const t=Math.floor(elapsed);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
 const crossBits=[...document.querySelectorAll('#cross i')];
 let clock=new T.Clock(),light=new T.PointLight(0xffb66c,0,7);scene.add(light);function loop(){requestAnimationFrame(loop);portraitLight.visible=!started;let dt=Math.min(clock.getDelta(),.05);if(active){scoreTimer-=dt;if(scoreTimer<=0){scoreTimer=2.9;const base=[55,55,49,52][scoreBeat++%4];tone(base,2.5,.045,base,'sine');tone(base*1.5,2.3,.016,base*1.5,'triangle',.17)}dogBark=Math.max(0,dogBark-dt);elapsed+=dt;stepTimer-=dt;groanTimer-=dt;hurtTimer-=dt;cool=Math.max(0,cool-dt);flash=Math.max(0,flash-dt);command=Math.max(0,command-dt);if(reload){reload=Math.max(0,reload-dt);if(!reload){const take=Math.min(gear[equipped].capacity-ammo,reserves[equipped]);ammo+=take;reserves[equipped]-=take;mags[equipped]=ammo}}
@@ -792,6 +794,6 @@ enemies=enemies.filter(en=>{if(en.hp>0)return true;if(en.headshot)headshots++;fe
  hitPulse=Math.max(0,hitPulse-dt);hurtPulse=Math.max(0,hurtPulse-dt*1.7);
  {const hm=$('hitmark');hm.style.opacity=hitPulse>0?String(Math.min(1,hitPulse*6)):'0';hm.className=hitFinish?(hitHead?'head':'kill'):(hitHead?'head':'');const g=gear[equipped],sp=currentSpread(g),gap=3+sp/Math.tan(T.MathUtils.degToRad(camera.fov)/2)*innerHeight*.5;crossBits[0].style.top=-(gap+7)+'px';crossBits[1].style.top=gap+'px';crossBits[2].style.left=-(gap+7)+'px';crossBits[3].style.left=gap+'px'}$('damageShade').style.opacity=String(hurtPulse);
  tickFoam(dt);tickMission(dt);{const hpv=Math.max(0,Math.ceil(hp)),g=gear[equipped];$('hpNum').textContent=hpv;$('hpFill').style.width=hpv+'%';$('vitals').classList.toggle('low',hpv<=30);$('charges').textContent='ZYE '+heal+'/'+MAX_CHARGES+' [Q]';$('gunName').textContent='['+(equipped+1)+'] '+g.name;$('ammoNum').textContent=reload?'··':ammo;$('reserve').textContent='/ '+(reserves[equipped]===Infinity?'∞':reserves[equipped]);$('arms').classList.toggle('empty',!ammo&&!reload);$('clock').textContent=clockText();$('stage').textContent=phase==='escort'?'EXTRACTION':['boss','crate'].includes(phase)?'ZYE DEPOT':['relay','hold','depotRoute'].includes(phase)?'LOADING YARD':'BOULEVARD'}tickImpacts(dt);light.position.copy(player.position).add(new T.Vector3(0,1.5,0)).addScaledVector(f,1);light.intensity=flash?26:0;
-}else if(!started){player.visible=true;const turn=performance.now()*.00022;camera.position.set(.70+Math.sin(turn)*.23,1.68,37.50+Math.cos(turn)*.12);camera.lookAt(-.82,1.26,35);dogMixer?.update(dt);rigMotion(player,'idle',dt)}else if(ended&&$('screen').dataset.state==='victory'){player.visible=true;const turn=performance.now()*.00025;camera.position.copy(player.position).add(new T.Vector3(4+Math.sin(turn),2.2,6+Math.cos(turn)));camera.lookAt(player.position.clone().add(new T.Vector3(-1,1.1,-1)));dogMixer?.update(dt);rigMotion(player,'idle',dt)}if(active||ended)drawEffect(dt);present(dt)}setQuality($('quality').value);player.position.set(0,0,35);dog.position.set(1.6,0,36.4);void loadCast();decorateStreet();void addDetailedCars();void buildPost();void loadDaylight();void loadFacades();void loadProps();loop();addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);camera.aspect=vmCam.aspect=innerWidth/innerHeight;vmCam.updateProjectionMatrix();camera.updateProjectionMatrix();applyPost();if(started&&!active&&!ended)present(0)});
+}else if(!started&&reviewShot){player.visible=true;camera.position.set(...reviewShot[0]);camera.lookAt(...reviewShot[1]);rigMotion(player,'idle',dt);dogMixer?.update(dt)}else if(!started){player.visible=true;const turn=performance.now()*.00022;camera.position.set(.70+Math.sin(turn)*.23,1.68,37.50+Math.cos(turn)*.12);camera.lookAt(-.82,1.26,35);dogMixer?.update(dt);rigMotion(player,'idle',dt)}else if(ended&&$('screen').dataset.state==='victory'){player.visible=true;const turn=performance.now()*.00025;camera.position.copy(player.position).add(new T.Vector3(4+Math.sin(turn),2.2,6+Math.cos(turn)));camera.lookAt(player.position.clone().add(new T.Vector3(-1,1.1,-1)));dogMixer?.update(dt);rigMotion(player,'idle',dt)}if(active||ended)drawEffect(dt);present(dt)}setQuality($('quality').value);player.position.set(0,0,35);dog.position.set(1.6,0,36.4);void loadCast();decorateStreet();void addDetailedCars();void buildPost();void loadDaylight();void loadFacades();void loadProps();loop();addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);camera.aspect=vmCam.aspect=innerWidth/innerHeight;vmCam.updateProjectionMatrix();camera.updateProjectionMatrix();applyPost();if(started&&!active&&!ended)present(0)});
 }catch(e){$('error').textContent='Unable to load the 3D engine: '+e.message;$('start').textContent='Reload page';$('start').disabled=false;$('start').onclick=()=>location.reload()}
 </script></body></html>
