@@ -269,7 +269,7 @@ function animateDog(name){
 }
 void addDog();
 const cast={};let cloneRig;
-const profiles={runner:{name:"Dr. Amir Haddad",role:"Lebanese dentist",height:1.96},runnerWoman:{name:"Dr. Maya Chen",role:"Dentist",height:1.83}};
+const profiles={runner:{name:"Dr. Amir Haddad",role:"Lebanese dentist",height:1.88},runnerWoman:{name:"Dr. Maya Chen",role:"Dentist",height:1.83}};
 const chooseDentist=$('dentistChoice');let selectedDentist="runner";
 function installRig(group,data,height,avatar=null){
   const model=cloneRig(data.scene); model.updateMatrixWorld(true);
@@ -285,7 +285,7 @@ function installRig(group,data,height,avatar=null){
   const mixer=new T.AnimationMixer(model),actions=new Map(data.animations.map(c=>[c.name.toLowerCase(),mixer.clipAction(c)]));
   group.userData.rig={model,mixer,actions,fallback,active:null,avatar};
  if(group===player){
-   model.traverse(o=>{if(o.isMesh&&['Cap_Green','Cap_Print','Mask_Blue','Mask_Loop'].includes(o.material?.name))o.visible=false});
+   model.traverse(o=>{if(o.isMesh&&['Cap_Green','Cap_Print','Mask_Blue','Mask_Loop','Clipboard','Paper'].includes(o.material?.name))o.visible=false});
    const head=model.getObjectByName('Head');
    if(avatar==='runner'&&head){
      const beard=0x4a372b;
@@ -324,7 +324,7 @@ function rigMotion(group,name,dt){
  }
 }
 function applyDentist(){
- const a=profiles[selectedDentist];$('dentistBio').textContent=a.name+' · '+a.role;VMM.sleeve.color.set(selectedDentist==='runnerWoman'?0x2449a6:0x2f7a5f);
+ const a=profiles[selectedDentist];$('dentistBio').textContent=a.name+' · '+a.role;VMM.sleeve.color.set(selectedDentist==='runnerWoman'?0x2449a6:0xe6e8e6);
  const entry=cast[selectedDentist];
  if(entry&&player.userData.rig?.avatar!==selectedDentist)installRig(player,entry,a.height,selectedDentist);
 }
@@ -337,7 +337,7 @@ async function loadCast(){
  try{
    const [{GLTFLoader},{clone}]=await Promise.all([import('./vendor/loaders/GLTFLoader.js'),import('./vendor/utils/SkeletonUtils.js')]);
    cloneRig=clone;const loader=new GLTFLoader();
-   await Promise.allSettled(Object.entries({walker:'zombie-walker',runner:'surgeon-in-scrubs',runnerWoman:'female-surgeon'}).map(async ([key,file])=>{
+   await Promise.allSettled(Object.entries({walker:'zombie-walker',runner:'doctor-in-white-coat',runnerWoman:'female-surgeon'}).map(async ([key,file])=>{
      cast[key]=await loader.loadAsync('./assets/'+file+'.glb');
      if(key===selectedDentist)applyDentist();
      else for(const e of enemies)if(!e.boss&&key==='walker'&&!e.g.userData.rig)installRig(e.g,cast[key],1.94);
