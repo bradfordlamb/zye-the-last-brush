@@ -275,8 +275,8 @@ function installRig(group,data,height,avatar=null){
   const model=cloneRig(data.scene); model.updateMatrixWorld(true);
   const bounds=new T.Box3().setFromObject(model), h=bounds.getSize(new T.Vector3()).y;
   model.scale.setScalar(height/Math.max(.01,h));model.position.y=-bounds.min.y*model.scale.y;
-  const tints=[[1,1,1],[.74,.8,.68],[.92,.68,.62],[.66,.72,.92],[.6,.6,.6],[.96,.86,.66],[.8,.62,.8]],vary=group!==player?tints[Math.floor(Math.random()*tints.length)]:null;
-  model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.isSkinnedMesh)o.frustumCulled=false;if(vary&&o.material){o.material=[].concat(o.material).map(m=>{const c=m.clone();c.color?.multiply(new T.Color(...vary));c.roughness=Math.min(1,(c.roughness??.8)+.08);return c});if(o.material.length===1)o.material=o.material[0];if(reviewShot)console.info('tint',o.name,vary.join(','),[].concat(o.material).map(m=>m.type+':'+m.color?.getHexString()+':'+(m.map?'map':'')+':'+(m.vertexColors?'vc':'')).join('|'))}}});
+  const tints=[[1,1,1],[.55,.58,.6],[.78,.74,.62],[.42,.44,.46],[.9,.84,.8],[.62,.66,.56]],vary=group!==player?tints[Math.floor(Math.random()*tints.length)]:null,skinTone=.85+Math.random()*.25;
+  model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.isSkinnedMesh)o.frustumCulled=false;if(vary&&o.material){o.material=[].concat(o.material).map(m=>{const c=m.clone();if(c.color){const k=c.color,cloth=k.b>k.r+.04;cloth?k.multiply(new T.Color(...vary)):k.multiplyScalar(skinTone)}c.roughness=Math.min(1,(c.roughness??.8)+.08);return c});if(o.material.length===1)o.material=o.material[0]}}});
   // Save and hide procedural render meshes; retain their rigid hit geometry.
   const previous=group.userData.rig;
  const fallback=previous?.fallback||group.children.slice();
