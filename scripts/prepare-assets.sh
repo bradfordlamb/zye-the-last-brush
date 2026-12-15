@@ -13,9 +13,8 @@ fetch "$base/examples/jsm/loaders/GLTFLoader.js" vendor/loaders/GLTFLoader.js 45
 fetch "$base/examples/jsm/utils/BufferGeometryUtils.js" vendor/utils/BufferGeometryUtils.js c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6
 fetch "https://vinish-models.pages.dev/dogs/german-shepherd.glb" assets/german-shepherd.glb 87ae275179dbcb714afbcf04edc8c23c870d2443eaf13a97ec81e1e0dabd3e93
 fetch "$base/examples/jsm/utils/SkeletonUtils.js" vendor/utils/SkeletonUtils.js ee412be1aa05f3051c2bda8ea89612c1ba70c5c87de62b56040282120d5eb991
-fetch "https://vinish-models.pages.dev/police-and-firefighters/detective.glb" assets/detective.glb 580b92f66d88493b6b2a8a15ca156d44a257d0e593f44636101d2815c5a6222d
+fetch "https://vinish-models.pages.dev/casual-people/man-in-flannel-shirt.glb" assets/man-in-flannel-shirt.glb 03d0bbe8287523b96297757bcd060e8ee4a6254d959cd974606f9dbb2fa3a73f
 fetch "https://vinish-models.pages.dev/zombies/zombie-walker.glb" assets/zombie-walker.glb caa8c17bb4a3188e46854304d935e64bb353b90a16732c01541b227f8601382e
-fetch "https://vinish-models.pages.dev/zombies/zombie-brute.glb" assets/zombie-brute.glb f1a9603a94ec312c3dec20040072367740fd0eff9759871fc7bdfda0d285e85e
 surface=https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_01
 fetch "$surface/asphalt_01_diff_1k.jpg" assets/asphalt-diff.jpg 99b6f6bdfbd09279f3f550ac9593336df541aa2319537566eeb3e737d8512010
 fetch "$surface/asphalt_01_nor_gl_1k.jpg" assets/asphalt-nor_gl.jpg b745fd20cfb775ae907786ff0ffe200cedf73f3a6ef4e60c637b85b08e0a4f9a

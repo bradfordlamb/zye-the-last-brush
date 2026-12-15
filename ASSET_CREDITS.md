@@ -1,6 +1,6 @@
 # Third-party assets
 - Three.js r170, GLTFLoader and BufferGeometryUtils/SkeletonUtils: [Three.js Authors](https://github.com/mrdoob/three.js/tree/r170), MIT. Full license shipped as vendor/THREE-LICENSE.txt.
 - German Shepherd: [Vinish](https://vinish.dev/free-3d-models/dogs), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Original model and animation data unchanged; normalized in scene and clips selected/blended by the game. Redistribution with attribution allowed. No style or endorsement claim.
-- Detective, Zombie Walker and Zombie Brute: [Vinish Detective](https://vinish.dev/free-3d-models/police-and-firefighters) and [Vinish Zombies](https://vinish.dev/free-3d-models/zombies), CC BY 4.0. Models unchanged; normalized and animation clips blended in the game. The playable detective is fictional and is not intended to depict the founder.
+- Man in Flannel Shirt and Zombie Walker: [Vinish Casual People](https://vinish.dev/free-3d-models/casual-people) and [Vinish Zombies](https://vinish.dev/free-3d-models/zombies), CC BY 4.0. Models unchanged; normalized and animation clips blended in the game. The playable man in flannel is fictional and is not intended to depict the founder.
 - [Asphalt 01](https://polyhaven.com/a/asphalt_01) by Charlotte Baglioni and Dario Barresi, [Poly Haven CC0](https://polyhaven.com/license); 1K diffuse, normal and roughness maps, tiled on the street mesh.
-- Other current visual assets and sound effects are procedural. Asset candidates in the development log are not incorporated or needed by this build.
+- The Runaway Tube boss, ZYE charge pickups, and other visual assets and sound effects are procedural. Asset candidates in the development log are not incorporated or needed by this build.
