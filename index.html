@@ -159,7 +159,7 @@ for(const x of [-5.9,5.9])for(const z of [-25,-37]){solid(.63,1,.63,0x3a4873,x,.
  // so the road stops reading as one flat tile from a distance.
  {const c=document.createElement('canvas');c.width=c.height=1024;const d=c.getContext('2d');d.fillStyle='#fff';d.fillRect(0,0,1024,1024);
   for(let i=0;i<140;i++){const x=rnd()*1024,y=rnd()*1024,r=10+rnd()*70,g=d.createRadialGradient(x,y,0,x,y,r);const a=.05+rnd()*.14;g.addColorStop(0,`rgba(40,38,36,${a})`);g.addColorStop(1,'rgba(40,38,36,0)');d.fillStyle=g;d.beginPath();d.arc(x,y,r,0,7);d.fill()}
-  d.strokeStyle='rgba(30,29,28,.28)';d.lineCap=d.lineJoin='round';for(let i=0;i<70;i++){let x=rnd()*1024,y=rnd()*1024,a=rnd()*6.28;d.lineWidth=.4+rnd()*.8;d.beginPath();d.moveTo(x,y);for(let k=0;k<16;k++){a+=(rnd()-.5)*.9;x+=Math.cos(a)*9;y+=Math.sin(a)*9;d.lineTo(x,y)}d.stroke()}
+  d.strokeStyle='rgba(30,29,28,.16)';d.lineCap=d.lineJoin='round';for(let i=0;i<70;i++){let x=rnd()*1024,y=rnd()*1024,a=rnd()*6.28;d.lineWidth=.4+rnd()*.8;d.beginPath();d.moveTo(x,y);for(let k=0;k<16;k++){a+=(rnd()-.5)*.9;x+=Math.cos(a)*9;y+=Math.sin(a)*9;d.lineTo(x,y)}d.stroke()}
   d.fillStyle='rgba(55,55,58,.15)';for(let i=0;i<14;i++){d.save();d.translate(rnd()*1024,rnd()*1024);d.rotate(rnd()*.4-.2);d.fillRect(0,0,60+rnd()*160,30+rnd()*90);d.restore()}
   const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(3,3);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;
   const m=new T.Mesh(new T.PlaneGeometry(100,100),new T.MeshBasicMaterial({map:t,transparent:true,blending:T.MultiplyBlending,premultipliedAlpha:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1}));m.rotation.x=-Math.PI/2;m.position.y=-.02;m.renderOrder=1;scene.add(m)}
@@ -287,11 +287,11 @@ function installRig(group,data,height,avatar=null){
    model.traverse(o=>{if(o.isMesh&&['Cap_Green','Cap_Print','Mask_Blue','Mask_Loop'].includes(o.material?.name))o.visible=false});
    const head=model.getObjectByName('Head');
    if(avatar==='runner'&&head){
-     const beard=0x252023;
-     ell(.068,.032,.049,beard,0,-.005,.078,head);
-     ell(.055,.023,.026,beard,0,.014,.101,head);
-     for(const side of [-1,1]){const cheek=ell(.023,.034,.033,beard,side*.052,.019,.067,head);cheek.rotation.z=side*.27}
-     for(const side of [-1,1])ell(.027,.008,.018,beard,side*.021,.036,.102,head);
+     const beard=0x4a372b;
+     ell(.062,.026,.04,beard,0,-.012,.074,head);
+     ell(.045,.016,.02,beard,0,.004,.094,head);
+     for(const side of [-1,1]){const cheek=ell(.016,.026,.026,beard,side*.054,.012,.062,head);cheek.rotation.z=side*.27}
+     for(const side of [-1,1])ell(.022,.006,.012,beard,side*.019,.034,.098,head);
    }
    const badgeCanvas=document.createElement('canvas');badgeCanvas.width=256;badgeCanvas.height=64;
    const bc=badgeCanvas.getContext('2d');bc.fillStyle='#d9fff4';bc.fillRect(0,0,256,64);bc.fillStyle='#123e39';bc.font='bold 39px sans-serif';bc.textAlign='center';bc.fillText('DENTIST',128,47);
