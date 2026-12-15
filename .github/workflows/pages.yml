@@ -18,6 +18,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Test enemy navigation
+        run: node tests/navigation.test.mjs
       - name: Prepare pinned browser assets
         run: bash scripts/prepare-assets.sh
       - uses: actions/configure-pages@v5
