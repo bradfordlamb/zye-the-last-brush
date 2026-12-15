@@ -100,7 +100,9 @@ for(let z=-45;z<=45;z+=10){
  }
 }
 function sign(text,x,y,z){let c=document.createElement('canvas');c.width=512;c.height=128;let d=c.getContext('2d');d.fillStyle='#d5f1df';d.fillRect(0,0,512,128);d.fillStyle='#163e34';d.font='bold 52px sans-serif';d.textAlign='center';d.fillText(text,256,82);let m=new T.Mesh(new T.PlaneGeometry(7,1.75),new T.MeshStandardMaterial({map:new T.CanvasTexture(c)}));m.position.set(x,y,z);scene.add(m)}
-const zyeWall=solid(14,5,1,0x253c36,0,2.5,-48);sign('ZYE • ORAL CARE',0,3.5,-47.45);
+const zyeWall=solid(14,5,1,0x253c36,0,2.5,-48);
+// Backdrop blocks past both ends of the street so the city does not stop at open sky.
+for(const [x,z,w,h,d] of [[-14,-60,22,28,8],[12,-62,20,36,8],[0,-70,30,44,8],[-13,58,22,30,8],[13,60,20,24,8],[0,68,30,40,8]]){const b=box(w,h,d,0x6c6a6a,x,h/2,z);b.material=b.material.clone();buildings.push({mesh:b,h,st:true,dep:false,end:true,w})}sign('ZYE • ORAL CARE',0,3.5,-47.45);
 for(let i=0;i<80;i++){let x=(rnd()>.5?1:-1)*(9+rnd()*2),z=rnd()*90-45;detail(.2+rnd()*.7,.1+rnd()*.4,.2+rnd()*.7,0x5c615e,x,.15,z,rnd()*6)}
 for(const [x,z] of [[-6,-15],[6,-28],[-6,17],[6,29]]){solid(2.6,1.25,1.25,0x34413a,x,.625,z);detail(2.7,.11,1.32,0x697361,x,1.27,z)}
 function vehicle(x,z,c){
@@ -149,7 +151,7 @@ for(const x of [-5.9,5.9])for(const z of [-25,-37]){solid(.63,1,.63,0x3a4873,x,.
  // so the road stops reading as one flat tile from a distance.
  {const c=document.createElement('canvas');c.width=c.height=1024;const d=c.getContext('2d');d.fillStyle='#fff';d.fillRect(0,0,1024,1024);
   for(let i=0;i<140;i++){const x=rnd()*1024,y=rnd()*1024,r=10+rnd()*70,g=d.createRadialGradient(x,y,0,x,y,r);const a=.05+rnd()*.14;g.addColorStop(0,`rgba(40,38,36,${a})`);g.addColorStop(1,'rgba(40,38,36,0)');d.fillStyle=g;d.beginPath();d.arc(x,y,r,0,7);d.fill()}
-  d.strokeStyle='rgba(25,24,24,.55)';for(let i=0;i<55;i++){let x=rnd()*1024,y=rnd()*1024;d.lineWidth=.7+rnd()*1.6;d.beginPath();d.moveTo(x,y);for(let k=0;k<9;k++){x+=(rnd()-.5)*60;y+=(rnd()-.5)*60;d.lineTo(x,y)}d.stroke()}
+  d.strokeStyle='rgba(30,29,28,.28)';d.lineCap=d.lineJoin='round';for(let i=0;i<70;i++){let x=rnd()*1024,y=rnd()*1024,a=rnd()*6.28;d.lineWidth=.4+rnd()*.8;d.beginPath();d.moveTo(x,y);for(let k=0;k<16;k++){a+=(rnd()-.5)*.9;x+=Math.cos(a)*9;y+=Math.sin(a)*9;d.lineTo(x,y)}d.stroke()}
   d.fillStyle='rgba(55,55,58,.28)';for(let i=0;i<14;i++){d.save();d.translate(rnd()*1024,rnd()*1024);d.rotate(rnd()*.4-.2);d.fillRect(0,0,60+rnd()*160,30+rnd()*90);d.restore()}
   const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(3,3);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;
   const m=new T.Mesh(new T.PlaneGeometry(100,100),new T.MeshBasicMaterial({map:t,transparent:true,blending:T.MultiplyBlending,premultipliedAlpha:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1}));m.rotation.x=-Math.PI/2;m.position.y=-.02;m.renderOrder=1;scene.add(m)}
@@ -165,7 +167,7 @@ for(const x of [-5.9,5.9])for(const z of [-25,-37]){solid(.63,1,.63,0x3a4873,x,.
  const poolMat=streetFx.pool=new T.MeshBasicMaterial({map:poolTex,transparent:true,depthWrite:false,blending:T.AdditiveBlending,polygonOffset:true,polygonOffsetFactor:-2});
  for(const side of [-1,1])for(const z of poles[side]){const g=new T.Mesh(new T.PlaneGeometry(.62,.36),glowMat);g.rotation.x=Math.PI/2;g.position.set(side*10.45,4.635,z);scene.add(g);const pool=new T.Mesh(new T.PlaneGeometry(5,5),poolMat);pool.rotation.x=-Math.PI/2;pool.position.set(side*9.6,-.01,z);scene.add(pool)}
 }
-for(const [z,c] of [[7,0xb08a55],[-19,0x7a7092],[-41,0x5f9c82]])for(let x=-8;x<=8;x+=1.1)detail(.76,.035,.23,c,x,.026,z,.32);
+for(const [z,c] of [[7,0x8a6f48],[-19,0x5e566f],[-41,0x4b7a66]])for(let x=-8;x<=8;x+=1.1)detail(.76,.035,.23,c,x,.026,z,.32);
 finishDetails();
 function decorateStreet(){
  const t=new T.TextureLoader(),set=(file,slot,group,color)=>{
@@ -198,7 +200,7 @@ async function loadFacades(){
  const roof=new T.MeshStandardMaterial({color:0x3f4246,roughness:.95});
  const face=(set,w,h)=>{const m=new T.MeshStandardMaterial({roughness:1,metalness:set.metal?1:0});for(const [slot,t] of [['map',set.map],['normalMap',set.normal],['roughnessMap',set.rough],['metalnessMap',set.metal]]){if(!t)continue;const c=t.clone();c.repeat.set(w/13,h/13);c.offset.set(Math.random(),0);c.needsUpdate=true;m[slot]=c}if(m.normalMap)m.normalScale.setScalar(1.1);return m};
  if(sets.Facade020A){const w=face(sets.Facade020A,14,5);zyeWall.material=[w,w,roof,roof,w,w]}
- for(const b of buildings){const set=b.st?sets.Facade018A:sets.Facade020A;if(!set)continue;const side=face(set,9,b.h),end=face(set,13,b.h);b.mesh.material=[side,side,roof,roof,end,end]}
+ for(const b of buildings){const set=b.st?sets.Facade018A:sets.Facade020A;if(!set)continue;const side=face(set,b.end?8:9,b.h),end=face(set,b.end?b.w:13,b.h);b.mesh.material=[side,side,roof,roof,end,end]}
  // The photo facades already contain windows, so hide the procedural window boxes on towers.
  if(sets.Facade018A)for(const c of [0x9e825e,0x203745,0x9caaa9,0x577980,0x263d4d])if(detailMeshes.has(c))detailMeshes.get(c).visible=false;
 }
