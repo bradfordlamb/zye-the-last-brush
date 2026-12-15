@@ -287,15 +287,15 @@ function installRig(group,data,height,avatar=null){
  if(group===player){
    model.traverse(o=>{if(o.isMesh&&['Cap_Green','Cap_Print','Mask_Blue','Mask_Loop','Clipboard','Paper'].includes(o.material?.name))o.visible=false});
    const head=model.getObjectByName('Head');
-   let capY=.16;if(head){const hb=new T.Box3(),wp=new T.Vector3();head.updateWorldMatrix(true,false);const inv=head.matrixWorld.clone().invert();let top=-1;model.traverse(o=>{if(o.isSkinnedMesh&&['Hair_Dark_Brown','Skin_2','Face_A'].includes(o.material?.name)){const pos=o.geometry.attributes.position;for(let i=0;i<pos.count;i+=3){o.getVertexPosition(i,wp);o.localToWorld(wp);wp.applyMatrix4(inv);if(Math.abs(wp.x)<.08&&Math.abs(wp.z)<.08)top=Math.max(top,wp.y)}}});if(top>0)capY=top-.07}
+   let capY=.16;if(head){const hb=new T.Box3(),wp=new T.Vector3();head.updateWorldMatrix(true,false);const inv=head.matrixWorld.clone().invert();let top=-1;model.traverse(o=>{if(o.isSkinnedMesh&&['Hair_Dark_Brown','Skin_2','Face_A'].includes(o.material?.name)){const pos=o.geometry.attributes.position;for(let i=0;i<pos.count;i+=3){o.getVertexPosition(i,wp);o.localToWorld(wp);wp.applyMatrix4(inv);if(Math.abs(wp.x)<.08&&Math.abs(wp.z)<.08)top=Math.max(top,wp.y)}}});if(top>0)capY=top-.1}
    if(avatar==='runner'&&head){
      // Baseball cap on the head bone: crown, brim and a small ZYE-green front panel.
      const capMat=new T.MeshStandardMaterial({color:0x1d2a33,roughness:.85}),cap=new T.Group();cap.position.set(0,capY,0);head.add(cap);
-     const crown=new T.Mesh(new T.SphereGeometry(.112,24,12,0,Math.PI*2,0,Math.PI*.5),capMat);crown.scale.set(1,.78,1.08);crown.castShadow=true;cap.add(crown);
+     const crown=new T.Mesh(new T.SphereGeometry(.112,24,12,0,Math.PI*2,0,Math.PI*.5),capMat);crown.scale.set(1,.98,1.1);crown.castShadow=true;cap.add(crown);
      const band=new T.Mesh(new T.CylinderGeometry(.113,.113,.03,24,1,true),capMat);band.position.y=.006;cap.add(band);
-     const brim=new T.Mesh(new T.CylinderGeometry(.1,.1,.012,24,1,false,-Math.PI/2,Math.PI),capMat);brim.scale.set(1,1,.85);brim.position.set(0,.002,.1);brim.rotation.x=.12;brim.castShadow=true;cap.add(brim);
-     const patch=new T.Mesh(new T.CircleGeometry(.03,20),new T.MeshStandardMaterial({color:0x37c79a,roughness:.6}));patch.position.set(0,.052,.104);patch.rotation.x=-.5;cap.add(patch);
-     const button=new T.Mesh(new T.SphereGeometry(.012,10,6),capMat);button.position.y=.087;cap.add(button);
+     const brim=new T.Mesh(new T.CylinderGeometry(.108,.108,.012,24,1,false,-Math.PI/2,Math.PI),capMat);brim.scale.set(1,1,1.05);brim.position.set(0,.004,.075);brim.rotation.x=.18;brim.castShadow=true;cap.add(brim);
+     const patch=new T.Mesh(new T.CircleGeometry(.03,20),new T.MeshStandardMaterial({color:0x37c79a,roughness:.6}));patch.position.set(0,.05,.112);patch.rotation.x=-.32;patch.scale.setScalar(.8);cap.add(patch);
+     const button=new T.Mesh(new T.SphereGeometry(.012,10,6),capMat);button.position.y=.108;cap.add(button);
    }
    const badgeCanvas=document.createElement('canvas');badgeCanvas.width=256;badgeCanvas.height=64;
    const bc=badgeCanvas.getContext('2d');bc.fillStyle='#d9fff4';bc.fillRect(0,0,256,64);bc.fillStyle='#123e39';bc.font='bold 39px sans-serif';bc.textAlign='center';bc.fillText('DENTIST',128,47);
