@@ -4,3 +4,6 @@
 - Surgeon in Scrubs, Female Surgeon, and Zombie Walker: [Vinish Doctors and Nurses](https://vinish.dev/free-3d-models/doctors-and-nurses) and [Vinish Zombies](https://vinish.dev/free-3d-models/zombies), CC BY 4.0. Original model files unchanged. In-game adjustments: hats and masks are hidden, an original beard and DENTIST badges were added, and models are normalized and animation clips blended. Both dentists are fictional and not intended to depict a real person.
 - [Asphalt 01](https://polyhaven.com/a/asphalt_01) by Charlotte Baglioni and Dario Barresi, [Poly Haven CC0](https://polyhaven.com/license); 1K diffuse, normal and roughness maps, tiled on the street mesh.
 - The Runaway Tube boss, ZYE charge pickups, and other visual assets and sound effects are procedural. Asset candidates in the development log are not incorporated or needed by this build.
+
+- [Executive Sedan](https://vinish.dev/free-3d-models/realistic-cars) by Vinish, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The High preset shows cloned and resized originals; other presets keep the procedural cover cars.
+- [Concrete Wall 008](https://polyhaven.com/a/concrete_wall_008) and [Brick Wall 001](https://polyhaven.com/a/brick_wall_001), Poly Haven [CC0](https://polyhaven.com/license). Diffuse and normal maps applied to tiled walls; no logos or appropriated product photography.

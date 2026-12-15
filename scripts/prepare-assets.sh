@@ -21,3 +21,9 @@ fetch "$surface/asphalt_01_nor_gl_1k.jpg" assets/asphalt-nor_gl.jpg b745fd20cfb7
 fetch "$surface/asphalt_01_rough_1k.jpg" assets/asphalt-rough.jpg 147891957807bb03cc565c9daa8a16a4af7713449a0f475c638f78f833ad0646
 
 fetch "https://vinish-models.pages.dev/doctors-and-nurses/female-surgeon.glb" assets/female-surgeon.glb 3858ee6b85997db518d1ae8005515a64e99c6d081b891e28f3ed10ffc53b6158
+
+fetch "https://models.vinish.dev/realistic-cars/executive-sedan.glb" assets/executive-sedan.glb ebee0b15f33ea53442b8f0b803cceacba636f935bdc89b78220f4d18671b408c
+pbr=https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k
+fetch "$pbr/concrete_wall_008/concrete_wall_008_diff_1k.jpg" assets/concrete_wall_008-diff.jpg a203166d280d3cfc6a91bbc9ffdae406eb9555b4a4f658cd92619063eb17c147
+fetch "$pbr/concrete_wall_008/concrete_wall_008_nor_gl_1k.jpg" assets/concrete_wall_008-nor_gl.jpg 83cd3fa2c7cbf4c81402386065daf8fa6f72e1f1f77e02ccb1eedb28496909ae
+fetch "$pbr/brick_wall_001/brick_wall_001_nor_gl_1k.jpg" assets/brick_wall_001-nor_gl.jpg 8afbe3919308b168a6b7235fe7b930f670cfffa1a34de39ee790d55c9d7bda09

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ZYE — The Last Brush</title>
-<style>*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#101918;color:white;font:16px system-ui}canvas{display:block}#hud{position:absolute;top:20px;left:24px;text-shadow:0 2px 5px #000;pointer-events:none}#hud strong{font-size:24px;color:#b8efd7;letter-spacing:3px}#cross{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:28px;pointer-events:none}#message{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);background:#071513c9;padding:12px 18px;text-align:center;max-width:85%;pointer-events:none}#screen{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:8vw;background:linear-gradient(90deg,#081510ed,#08151022);gap:14px}#screen[hidden]{display:none}h1{font-size:clamp(40px,8vw,100px);line-height:.95;margin:0;letter-spacing:-.06em}p{max-width:620px;line-height:1.7}button,a{background:#b3e9d1;color:#13251e;padding:14px 25px;border:0;border-radius:3px;font:bold 17px system-ui;cursor:pointer;text-decoration:none}small{color:#b3e9d1;letter-spacing:3px}#error{color:#ffbeae}#screen{overflow:auto;min-height:0;justify-content:safe center}#quality,#violence,#dentistChoice{background:#13251e;color:#e7fff2;padding:9px;border:1px solid #7cae98}#message:empty,#goreNotice[hidden]{display:none}#hud{z-index:2}#screen{z-index:3}#cross{z-index:2;color:#f1fff6;text-shadow:0 0 4px #19231c}#cross.hit{color:#76ffd1}#cross.finish{color:#ffd681}#objective{color:#a6ffd5;max-width:70vw;font-size:13px;font-weight:750;letter-spacing:.07em;padding-top:5px}#damageShade{position:absolute;inset:0;pointer-events:none;z-index:1;opacity:0;background:radial-gradient(ellipse at center,transparent 52%,#da183e 145%)}#stats{max-width:min(82vw,760px);font-weight:650;line-height:1.6}.hudHint{display:block;color:#b2ecca;font-size:12px;letter-spacing:.06em}#screen[data-state="victory"]{background:radial-gradient(ellipse at 76% 50%,#254d38aa,#081510f5 72%)}#dentistBio{font-size:13px;color:#bcf9dc;letter-spacing:.07em}#screen[data-state="playing"] #dentistBio,#screen[data-state="victory"] #dentistBio,#screen[data-state="defeat"] #dentistBio{display:none}#screen[data-state="victory"] h1{color:#d4ffee;font-size:clamp(38px,6vw,84px)}#screen[data-state="victory"]{padding-block:4vh;gap:9px}#screen[data-state="victory"] p{margin-block:5px}#shop{flex:none}.reveal{font-size:clamp(32px,7vw,90px);letter-spacing:.22em;color:#bfeeda;font-weight:850}.reveal small{display:block;font-size:13px;letter-spacing:.28em}.controls{color:#b3decf}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #f5d16c;outline-offset:4px}</style></head>
-<body><div id="hud"><strong>ZYE / THE LAST BRUSH</strong><div id="stats"></div><div id="objective"></div></div><div id="cross" aria-hidden="true">+</div><div id="damageShade" aria-hidden="true"></div><div id="message"></div><section id="screen"><small>ZYE ORAL CARE PRESENTS</small><h1 id="title">THE LAST<br>BRUSH.</h1><p id="story">You’re the last dentist in the district. With your German shepherd, cross the boulevard, hold the loading yard, and get the ZYE shipment out.<br>WASD • Mouse aim • Click fire • Right click focus • Space jump • Shift sprint • R reload • F dog attack • 1 / 2 / 3 weapons • Q use ZYE charge • M mute • Esc pause<br><small class="hudHint">ZYE charges restore health in the game only.</small></p><button id="start" disabled>Loading city…</button><label>Choose your dentist <select id="dentistChoice"><option value="runner" selected>Dr. Amir Haddad · Man</option><option value="runnerWoman">Dr. Maya Chen · Woman</option></select></label><div id="dentistBio" role="status">Dr. Amir Haddad · Lebanese dentist</div><label>Graphics <select id="quality"><option value="low">Low</option><option value="balanced" selected>Balanced</option><option value="high">High</option></select></label><label>Violence <select id="violence"><option value="clean" selected>Clean</option><option value="heavy">Heavy gore</option></select></label><small id="goreNotice" class="hudHint" hidden>Graphic fantasy violence: blood and dismemberment.</small><div id="error" role="status"></div><a style="padding:0;background:transparent;color:#c5f3df;font:inherit;text-decoration:underline" href="ASSET_CREDITS.md" target="_blank" rel="noopener noreferrer">Asset credits</a></section>
+<style>*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#101918;color:white;font:16px system-ui}canvas{display:block}#hud{position:absolute;top:20px;left:24px;text-shadow:0 2px 5px #000;pointer-events:none}#hud strong{font-size:24px;color:#b8efd7;letter-spacing:3px}#cross{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:28px;pointer-events:none}#message{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);background:#071513c9;padding:12px 18px;text-align:center;max-width:85%;pointer-events:none}#screen{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:8vw;background:linear-gradient(90deg,#081510ed,#08151022);gap:14px}#screen[hidden]{display:none}h1{font-size:clamp(40px,8vw,100px);line-height:.95;margin:0;letter-spacing:-.06em}p{max-width:620px;line-height:1.7}button,a{background:#b3e9d1;color:#13251e;padding:14px 25px;border:0;border-radius:3px;font:bold 17px system-ui;cursor:pointer;text-decoration:none}small{color:#b3e9d1;letter-spacing:3px}#error{color:#ffbeae}#screen{overflow:auto;min-height:0;justify-content:safe center}#quality,#violence,#dentistChoice{background:#13251e;color:#e7fff2;padding:9px;border:1px solid #7cae98}#message:empty,#goreNotice[hidden]{display:none}#hud{z-index:2}#screen{z-index:3}#cross{z-index:2;color:#f1fff6;text-shadow:0 0 4px #19231c}#cross.hit{color:#76ffd1}#cross.finish{color:#ffd681}#objective{color:#a6ffd5;max-width:70vw;font-size:13px;font-weight:750;letter-spacing:.07em;padding-top:5px}#damageShade{position:absolute;inset:0;pointer-events:none;z-index:1;opacity:0;background:radial-gradient(ellipse at center,transparent 52%,#da183e 145%)}#stats{max-width:min(82vw,760px);font-weight:650;line-height:1.6}.hudHint{display:block;color:#b2ecca;font-size:12px;letter-spacing:.06em}#screen[data-state="victory"]{background:radial-gradient(ellipse at 76% 50%,#254d38aa,#081510f5 72%)}#dentistBio{font-size:13px;color:#bcf9dc;letter-spacing:.07em}#screen[data-state="playing"] #dentistBio,#screen[data-state="victory"] #dentistBio,#screen[data-state="defeat"] #dentistBio{display:none}#screen[data-state="victory"] h1{color:#d4ffee;font-size:clamp(38px,6vw,84px)}#screen[data-state="victory"]{padding-block:4vh;gap:9px}#screen[data-state="victory"] p{margin-block:5px}#shop{flex:none}.reveal{font-size:clamp(32px,7vw,90px);letter-spacing:.22em;color:#bfeeda;font-weight:850}.productReveal{display:inline-flex;align-items:center;gap:14px}.productReveal>svg{width:56px;height:103px;flex:none;filter:drop-shadow(0 5px 12px #0d312b)}.reveal small{display:block;font-size:13px;letter-spacing:.28em}.controls{color:#b3decf}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #f5d16c;outline-offset:4px}</style></head>
+<body><div id="hud"><strong>ZYE / THE LAST BRUSH</strong><div id="stats"></div><div id="objective"></div></div><div id="cross" aria-hidden="true">+</div><div id="damageShade" aria-hidden="true"></div><div id="message"></div><section id="screen"><small>ZYE ORAL CARE PRESENTS</small><h1 id="title">THE LAST<br>BRUSH.</h1><p id="story">You’re the last dentist in the district. With your German shepherd, cross the boulevard, hold the loading yard, and get the ZYE shipment out.<br>WASD • Mouse aim • Click fire • Right click focus • Space jump • Shift sprint • R reload • F dog attack • E interact • 1 / 2 / 3 weapons • Q use ZYE charge • M mute • Esc pause<br><small class="hudHint">ZYE charges restore health in the game only.</small></p><button id="start" disabled>Loading city…</button><label>Choose your dentist <select id="dentistChoice"><option value="runner" selected>Dr. Amir Haddad · Man</option><option value="runnerWoman">Dr. Maya Chen · Woman</option></select></label><div id="dentistBio" role="status">Dr. Amir Haddad · Lebanese dentist</div><label>Graphics <select id="quality"><option value="low">Low</option><option value="balanced" selected>Balanced</option><option value="high">High</option></select></label><label>Violence <select id="violence"><option value="clean" selected>Clean</option><option value="heavy">Heavy gore</option></select></label><small id="goreNotice" class="hudHint" hidden>Graphic fantasy violence: blood and dismemberment.</small><div id="error" role="status"></div><a style="padding:0;background:transparent;color:#c5f3df;font:inherit;text-decoration:underline" href="ASSET_CREDITS.md" target="_blank" rel="noopener noreferrer">Asset credits</a></section>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 <script type="module">
 const $=id=>document.getElementById(id);
@@ -14,7 +14,7 @@ scene.add(new T.HemisphereLight(0xc4d8ff,0x392e36,1.55));const sun=new T.Directi
 const quality={low:[.8,0,true],balanced:[1,1024,true],high:[1.5,2048,false]};
 function setQuality(value){const [cap,shadow]=quality[value]||quality.balanced; renderer.setPixelRatio(Math.min(devicePixelRatio,cap)); renderer.shadowMap.enabled=!!shadow; sun.castShadow=!!shadow;
 if(shadow&&sun.shadow.mapSize.x!==shadow){sun.shadow.map?.dispose();sun.shadow.map=null;sun.shadow.mapSize.set(shadow,shadow)}
-scene.traverse(o=>{if(o.material){for(const m of [].concat(o.material))m.needsUpdate=true}});renderer.shadowMap.needsUpdate=true;}
+scene.traverse(o=>{if(o.material){for(const m of [].concat(o.material))m.needsUpdate=true}});renderer.shadowMap.needsUpdate=true;updateStreetQuality();}
 $('quality').onchange=e=>{setQuality(e.target.value); try{localStorage.setItem('zye.quality',e.target.value)}catch{}};
 try{let saved=localStorage.getItem('zye.quality');if(Object.hasOwn(quality,saved))$('quality').value=saved}catch{}
 const cover=[], batching=new Map(), cube=new T.BoxGeometry(1,1,1), tr=new T.Object3D();
@@ -39,12 +39,13 @@ const paving=new T.TextureLoader();function roadMap(name,apply,color=false){pavi
 roadMap('diff',t=>{ground.material.map.dispose();ground.material.map=t;ground.material.color.set(0xbbc1ca)},true);
 roadMap('nor_gl',t=>{ground.material.normalMap=t;ground.material.normalScale.setScalar(.58)});
 roadMap('rough',t=>{ground.material.roughnessMap=t;ground.material.roughness=.88});
+const surfaces={concrete:[],brick:[]}, parkedCars=[];
 for(let z=-45;z<=45;z+=10){
  detail(.12,.025,4,0xc6b36f,0,.02,z);
  for(const side of [-1,1]) {
  const st=z>=8, dep=z<-22, x=side*(st?20:21), h=st?13+rnd()*10:dep?6+rnd()*6:5+rnd()*3;
  const palette=st?[0x77767c,0x596c76,0x637181]:dep?[0x344464,0x4f5b71,0x5c526d]:[0x7e5e45,0x625143,0x544e50];
- const edge=x-side*6.5;solid(13,h,9,palette[Math.floor(rnd()*palette.length)],x,h/2,z);
+ const edge=x-side*6.5;const facade=solid(13,h,9,palette[Math.floor(rnd()*palette.length)],x,h/2,z);facade.material=facade.material.clone();surfaces[st?'concrete':'brick'].push(facade.material);
  detail(3,.2,10,0x89858a,side*12,.1,z);detail(.30,.21,9.25,st?0xb2a79a:0x8f7966,edge-side*.14,h-.25,z);
  if(st){for(let y=3.25;y<h-.7;y+=2.8)for(const k of [-3,0,3]) {
    detail(.13,1.72,1.78,rnd()>.77?0x9e825e:0x203745,edge-side*.08,y,z+k);detail(.23,.095,2.02,0x9caaa9,edge-side*.18,y-.9,z+k);
@@ -59,9 +60,11 @@ solid(14,5,1,0x253c36,0,2.5,-48);sign('ZYE • ORAL CARE',0,3.5,-47.45);
 for(let i=0;i<80;i++){let x=(rnd()>.5?1:-1)*(9+rnd()*2),z=rnd()*90-45;detail(.2+rnd()*.7,.1+rnd()*.4,.2+rnd()*.7,0x5c615e,x,.15,z,rnd()*6)}
 for(const [x,z] of [[-6,-15],[6,-28],[-6,17],[6,29]]){solid(2.6,1.25,1.25,0x34413a,x,.625,z);detail(2.7,.11,1.32,0x697361,x,1.27,z)}
 function vehicle(x,z,c){
- solid(2.05,.73,4.05,c,x,.58,z);detail(1.65,.56,1.95,0x2b4252,x,1.15,z-.38);detail(1.46,.065,1.58,c,x,1.47,z-.38);
- for(const dx of [-.99,.99])for(const dz of [-1.27,1.25]){const wheel=mesh(new T.CylinderGeometry(.36,.36,.26,12),0x192024,x+dx,.34,z+dz);wheel.rotation.z=Math.PI/2}
- for(const dx of [-.71,.71]){detail(.31,.18,.08,0xddedca,x+dx,.65,z+2.06);detail(.30,.16,.08,0xa84b36,x+dx,.67,z-2.06)}
+ const g=new T.Group();g.position.set(x,0,z);scene.add(g);const body=solid(2.05,1.22,4.05,c,x,.63,z);body.visible=false;
+ box(2.05,.73,4.05,c,0,.58,0,g);box(1.65,.56,1.95,0x2b4252,0,1.15,-.38,g);box(1.46,.065,1.58,c,0,1.47,-.38,g);
+ for(const dx of [-.99,.99])for(const dz of [-1.27,1.25]){const wheel=mesh(new T.CylinderGeometry(.36,.36,.26,12),0x192024,dx,.34,dz,g);wheel.rotation.z=Math.PI/2}
+ for(const dx of [-.71,.71]){box(.31,.18,.08,0xddedca,dx,.65,2.06,g);box(.30,.16,.08,0xa84b36,dx,.67,-2.06,g)}
+ parkedCars.push({g,c,model:null});
 }
 vehicle(-7.2,29,0x466b67);vehicle(7.25,16,0x39547b);
 function cargo(x,z,c){
@@ -73,6 +76,28 @@ cargo(-7.55,3,0x69574d);cargo(7.55,-9,0x77573e);
 for(const x of [-5.9,5.9])for(const z of [-25,-37]){solid(.63,1,.63,0x3a4873,x,.5,z);detail(.68,.09,.67,0x7590b5,x,1.02,z)}
 for(const [z,c] of [[7,0xd09352],[-19,0x8876ad],[-41,0x6fdbac]])for(let x=-8;x<=8;x+=1.1)detail(.76,.035,.23,c,x,.026,z,.32);
 finishDetails();
+function decorateStreet(){
+ const t=new T.TextureLoader(),set=(file,slot,group,color)=>{
+  t.load('./assets/'+file,tex=>{tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.repeat.set(4,3);tex.colorSpace=color?T.SRGBColorSpace:T.NoColorSpace;tex.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());for(const m of surfaces[group]){m[slot]=tex;if(slot==='normalMap')m.normalScale.setScalar(.8);m.needsUpdate=true}},undefined,()=>{});
+ };
+ set('concrete_wall_008-diff.jpg','map','concrete',true);set('concrete_wall_008-nor_gl.jpg','normalMap','concrete',false);set('brick_wall_001-nor_gl.jpg','normalMap','brick',false);
+}
+async function addDetailedCars(){
+ try{const {GLTFLoader}=await import('./vendor/loaders/GLTFLoader.js');
+ const doc=await new GLTFLoader().loadAsync('./assets/executive-sedan.glb');
+ for(const [i,entry] of parkedCars.entries()){
+   const model=doc.scene.clone(true);model.updateMatrixWorld(true);
+   const bb=new T.Box3().setFromObject(model),sz=bb.getSize(new T.Vector3());
+   if(sz.x>sz.z)model.rotation.y=Math.PI/2;model.updateMatrixWorld(true);
+   const bounds=new T.Box3().setFromObject(model),dims=bounds.getSize(new T.Vector3()),ctr=bounds.getCenter(new T.Vector3());
+   const factor=Math.min(2.05/Math.max(.01,dims.x),4.03/Math.max(.01,dims.z));
+   model.scale.setScalar(factor);model.position.set(entry.g.position.x-ctr.x*factor,-bounds.min.y*factor,entry.g.position.z-ctr.z*factor);
+   model.traverse(o=>{if(o.isMesh){o.receiveShadow=true;o.castShadow=false}});scene.add(model);entry.model=model;
+ }
+ updateStreetQuality();
+ }catch{ /* Low-detail street cover remains in place if the optional sedan fails. */ }
+}
+function updateStreetQuality(){for(const o of parkedCars){const high=$('quality').value==='high'&&o.model;o.g.visible=!high;if(o.model)o.model.visible=Boolean(high)}}
 function human(zombie=false){let g=new T.Group();scene.add(g);let skin=zombie?0x89937d:0xc99d82,shirt=zombie?0x58645a:0x39aeb3,vest=zombie?0x455047:0x277f8f;
 ell(.36,.45,.22,vest,0,1.27,0,g);ell(.19,.25,.18,skin,0,1.88,0,g);ell(.19,.10,.18,zombie?0x4b5244:0x382e28,0,2.02,-.03,g);capsule(.09,.11,skin,0,1.62,0,g);for(let s of [-1,1]){ell(.035,.025,.014,0x30322e,s*.075,1.91,.168,g)}ell(.04,.055,.045,skin,0,1.85,.17,g);
 if(!zombie){box(.15,.46,.025,shirt,0,1.36,.207,g);box(.075,.37,.032,0x303534,0,1.38,.228,g)}
@@ -302,55 +327,119 @@ function tubeBoss(){
  g.userData={arms,legs:[],body,ring};return g;
 }
 const stageNames=['BOULEVARD','LOADING YARD','ZYE DEPOT'];
-let phase='fight',nextGate=0,holdRemaining=0,calledBackup=false, hitPulse=0, hitFinish=false, hurtPulse=0, lastHp=100;
-const routeAnchors=[5,-24,-42], markerMat=new T.MeshBasicMaterial({color:0x89ffcb,transparent:true,opacity:.78,side:T.DoubleSide,depthWrite:false});
-const beacon=new T.Group(), hoop=new T.Mesh(new T.RingGeometry(1.42,1.53,56),markerMat);
+const loc={west:[-6.6,25],east:[5.6,13],relay:[0,5],depot:[0,-24],left:[-4.1,-34],right:[4.1,-32],crate:[0,-42],roll:[0,-23],yard:[0,-2],finish:[0,30]};
+let phase='fight',step=0,cellCount=0,relayCharge=0,gateStep=0,interaction=false;
+let nextGate='relay',hitPulse=0,hitFinish=false,hurtPulse=0,lastHp=100,bossShield=0,bossLastStand=false;
+const markerMat=new T.MeshBasicMaterial({color:0x89ffcb,transparent:true,opacity:.78,side:T.DoubleSide,depthWrite:false});
+const beacon=new T.Group(),hoop=new T.Mesh(new T.RingGeometry(1.42,1.53,56),markerMat);
 beacon.visible=false;hoop.rotation.x=-Math.PI/2;hoop.position.y=.06;beacon.add(hoop);
 const crystal=new T.Mesh(new T.OctahedronGeometry(.23),new T.MeshBasicMaterial({color:0xc8ffe3}));beacon.add(crystal);scene.add(beacon);
-const victoryCrate=new T.Group();victoryCrate.position.set(0,0,-42);box(1.05,.65,.81,0x246753,0,.325,0,victoryCrate);
-box(1.07,.11,.83,0xabedd0,0,.67,0,victoryCrate);box(.16,.53,.833,0xa8d6bc,0,.335,0,victoryCrate);victoryCrate.visible=false;scene.add(victoryCrate);
-function sendEnemies(points,boss=false){
- for(const [x,z] of points){
-   const g=boss?tubeBoss():human(true);g.position.set(x,0,z);if(boss)g.scale.setScalar(1.55);
-   if(!boss&&cast.walker)installRig(g,cast.walker,1.94);
-   enemies.push({g,hp:boss?24:3,speed:boss?1.55:1.5+rnd()*.65,boss,windup:0,recover:0});
- }
+const crates=new Map();function markerProp(key,color){
+ const g=new T.Group(),[x,z]=loc[key];g.position.set(x,0,z);scene.add(g);box(.75,.52,.63,color,0,.26,0,g);box(.77,.09,.65,0xbde4cd,0,.55,0,g);box(.095,.30,.65,0x495d5c,0,.28,0,g);crates.set(key,g);g.visible=false;
 }
-function setBeacon(index,tint=0x89ffcb){nextGate=index;beacon.position.set(0,0,routeAnchors[index]);markerMat.color.set(tint);beacon.visible=true}
-function spawn(){
- wave++;sfx('wave');phase=wave===2?'hold':'fight';beacon.visible=false;
- message('WAVE '+wave+' — '+facts[wave-1]+(wave>1?' · ['+wave+'] '+gear[wave-1].label+' unlocked.':''));
- if(wave===1)sendEnemies([[-4.1,26],[3.9,26],[-3.7,17],[3.8,17],[-4.2,13],[4.2,12]]);
- if(wave===2){holdRemaining=24;calledBackup=false;setBeacon(0,0xffb86f);addCharge(2.25,6);sendEnemies([[-3.8,-4],[3.8,-4],[-4.5,-10],[4.1,-12],[-4,15],[3.3,16]])}
- if(wave===3){addCharge(2.5,-23);sendEnemies([[0,-36]],true)}
+for(const [key,color] of Object.entries({west:0x316872,east:0x316872,relay:0xa37241,left:0x685586,right:0x685586,crate:0x246753}))markerProp(key,color);
+const cart=new T.Group();box(1.34,.30,1.85,0x163b35,0,.27,0,cart);box(1.05,.61,.84,0x277359,0,.70,0,cart);box(1.07,.10,.86,0xbcecd3,0,1.01,0,cart);
+for(const x of [-.57,.57])for(const z of [-.61,.61]){const w=mesh(new T.CylinderGeometry(.2,.2,.19,12),0x1e2627,x,.2,z,cart);w.rotation.z=Math.PI/2}cart.visible=false;scene.add(cart);
+const chapters=[[[-4.1,27],[3.9,27],[-3.7,20],[3.8,20],[-4.2,15],[4.2,14],[-3.6,12],[3.8,11]],[[-3.8,-4],[3.8,-4],[-4.5,-10],[4.1,-12],[-4,15],[3.3,16]]];
+function sendEnemies(points,boss=false){
+ for(const [x,z,fast] of points){const g=boss?tubeBoss():human(true);g.position.set(x,0,z);if(boss)g.scale.setScalar(1.55);
+ if(!boss&&cast.walker)installRig(g,cast.walker,1.94);if(fast)g.scale.setScalar(.92);
+ enemies.push({g,hp:boss?38:fast?4:3,speed:boss?1.6:fast?2.8:1.44+rnd()*.70,boss,fast,windup:0,recover:0,foam:2.2,blocked:0,escape:null});}
+}
+function setBeacon(key,tint=0x89ffcb){nextGate=key;const [x,z]=loc[key];beacon.position.set(x,0,z);markerMat.color.set(tint);beacon.visible=true}
+function at(key,r=2){const [x,z]=loc[key];return Math.hypot(player.position.x-x,player.position.z-z)<r&&player.position.y<1.45}
+function useHint(key,verb){const [x,z]=loc[key],d=Math.ceil(Math.hypot(player.position.x-x,player.position.z-z));return verb+'  ·  '+(at(key)?'[E]':d+'m')}
+function setProp(key,value){const prop=crates.get(key);if(prop)prop.visible=value}
+function startRelay(){phase='hold';step=0;relayCharge=0;sendEnemies(chapters[1]);setBeacon('relay',0xffb86f);message('Relay online. Stay near it while it synchronizes.')}
+function nextRelayAttack(){
+ const packs=[[[-4.1,-7,1],[4.1,-7],[-3.5,15],[3.6,14,1],[-3.9,12],[3.7,-12]],[[-3.8,-9],[-4.0,-12,1],[4.1,-6,1],[4.0,-13],[-3.7,16,1],[3.2,14],[2.9,18]],[[-4.1,14],[-3.8,19,1],[4.1,14,1],[3.2,17],[3.9,-10,1],[-3.7,-13],[3.4,-16,1]]];
+ sendEnemies(packs[step]);step++;message('Relay sync '+Math.round(relayCharge*100)+'% · Reinforcements!');
+}
+function startEscort(){phase='escort';gateStep=0;cart.position.set(0,0,-42);cart.visible=true;setProp('crate',false);setBeacon('roll');sendEnemies([[-4.1,-30],[4.6,-26,1],[-4.5,-15],[4.1,-10]]);message('Shipment on wheels. Stay near the cart while it rolls out.')}
+function spawn(){wave++;sfx('wave');beacon.visible=false;
+ if(wave===1){phase='fight';sendEnemies(chapters[0]);message('BOULEVARD · Clear the street, then retrieve two relay cells.')}
+ if(wave===2){phase='relay';setBeacon('relay',0xffb86f);setProp('relay',true);addCharge(2.25,6);message('LOADING YARD · Scattergun unlocked [2]. Start the relay with E.')}
+ if(wave===3){phase='boss';bossShield=2;bossLastStand=false;addCharge(2.5,-23);setProp('left',true);setProp('right',true);setBeacon('left',0xbfa7ff);sendEnemies([[0,-36]],true);sendEnemies([[-3.7,-31],[3.4,-39,1]]);message('DEPOT · Repeater unlocked [3]. Disable two emitters to drop the tube shield.')}
 }
 function tickMission(dt){
  if(hp<=0){finish(false);return}
+ const use=interaction;interaction=false;
  if(beacon.visible){crystal.position.y=1.45+Math.sin(elapsed*3)*.2;crystal.rotation.y=elapsed*1.6;markerMat.opacity=.64+.18*Math.sin(elapsed*3.6)}
  let hint='';
- if(phase==='fight'){
-   if(enemies.length)hint=stageNames[wave-1]+'  ·  '+(wave===3?'DODGE THE ORANGE RING':'CLEAR '+enemies.length+' REMAINING');
-   else if(wave===1){phase='route';setBeacon(0);message('Boulevard clear. Run to the amber loading yard.');}
-   else if(wave===3){phase='extract';setBeacon(2);victoryCrate.visible=true;message('Tube defeated. Collect the ZYE crate to finish.');}
+ if(phase==='fight'){hint='BOULEVARD  ·  CLEAR '+enemies.length+' REMAINING';if(!enemies.length){phase='cells';setProp('west',true);setProp('east',true);setBeacon('west');message('Boulevard clear. Find both relay cells.');}}
+ if(phase==='cells'){
+   const key=cellCount===0?'west':'east';hint=useHint(key,'RETRIEVE '+(cellCount===0?'WEST':'EAST')+' CELL '+cellCount+'/2');
+   if(use&&at(key)){cellCount++;setProp(key,false);sfx('heal');addCharge(cellCount===1?-4.8:2.8,cellCount===1?24:11);
+     if(cellCount===1){setBeacon('east');sendEnemies([[-3.4,17],[3.7,15,1],[-4.2,12],[4.4,11,1],[-3.1,10]]);message('West cell secured. Move to the east clinic.');}
+     else{phase='route';setBeacon('relay',0xffb86f);sendEnemies([[-3.6,5],[3.8,5],[-4.25,-7],[4.3,-7,1],[-4.2,15]]);message('Both cells secured. Reach the loading yard.');}
+   }
  }
+ if(phase==='route'){hint=useHint('relay','REACH THE LOADING YARD');if(at('relay'))spawn()}
+ if(phase==='relay'){hint=useHint('relay','START THE YARD RELAY');if(use&&at('relay'))startRelay()}
  if(phase==='hold'){
-   const inRange=Math.hypot(player.position.x,player.position.z-5)<8;
-   if(inRange)holdRemaining=Math.max(0,holdRemaining-dt);
-   if(holdRemaining<=12&&!calledBackup){calledBackup=true;sendEnemies([[-4.1,-5],[4.1,-5],[-3.5,15],[3.6,14]]);message('More walkers are coming from both ends of the yard.')}
-   if(holdRemaining===0&&!enemies.length){phase='route';setBeacon(1,0xbfa7ff);message('Depot gate open. Follow the violet marker.')}
-   else hint='LOADING YARD  ·  '+(inRange?'HOLD THE RELAY':'GET BACK TO THE RELAY')+' '+Math.ceil(holdRemaining)+'s  ·  '+enemies.length+' HOSTILES';
+   const near=at('relay',10), limits=[.20,.44,.70];if(near)relayCharge=Math.min(1,relayCharge+dt/(step<3?105:77));
+   if(step<3&&near&&(relayCharge>=limits[step]||!enemies.length)){if(!enemies.length)relayCharge=Math.max(relayCharge,limits[step]);nextRelayAttack()}
+   if(step===3&&!enemies.length&&near){relayCharge=1;phase='depotRoute';setProp('relay',false);setBeacon('depot',0xbfa7ff);addCharge(-3.2,-9);message('Depot gate open. Follow the violet marker.')}
+   else hint='YARD RELAY  ·  '+(near?'SYNC '+Math.min(99,Math.floor(relayCharge*100))+'%':'RETURN TO THE RELAY')+'  ·  '+enemies.length+' HOSTILES';
  }
- if(phase==='route'||phase==='extract'){
-   const d=Math.hypot(player.position.x,player.position.z-routeAnchors[nextGate]);
-   hint=(phase==='extract'?'COLLECT THE ZYE CRATE':nextGate===0?'REACH THE LOADING YARD':'REACH THE DEPOT')+'  ·  '+Math.ceil(d)+'m';
-   if(d<1.9&&player.position.y<1.25){if(phase==='extract'){finish(true);hint='SHIPMENT SECURED'}else{spawn();hint=stageNames[wave-1]}}
+ if(phase==='depotRoute'){hint=useHint('depot','REACH THE DEPOT');if(at('depot'))spawn()}
+ if(phase==='boss'){
+   const boss=enemies.find(e=>e.boss);
+   if(bossShield>0){const key=bossShield===2?'left':'right';hint=useHint(key,'DISABLE '+(bossShield===2?'WEST':'EAST')+' EMITTER ('+(2-bossShield)+'/2)');
+    if(use&&at(key)){bossShield--;setProp(key,false);sfx('wave');
+     if(bossShield){setBeacon('right',0xcbafff);sendEnemies([[-4.25,-27,1],[4.3,-28],[3.6,-40,1]]);message('West emitter down. Disable the east emitter.');}
+     else{beacon.visible=false;message('Shield offline. The Runaway Tube is vulnerable.');}}
+   }else if(boss){hint='ZYE DEPOT  ·  TUBE '+Math.ceil(boss.hp)+' HP  ·  DODGE THE RINGS';
+    if(boss.hp<=19&&!bossLastStand){bossLastStand=true;sendEnemies([[-4.0,-28],[4.1,-27,1],[-4.2,-39,1],[3.7,-40]]);message('The tube is overheating. Watch for faster foam strikes.');}
+   }else{phase='crate';setProp('crate',true);setBeacon('crate');message('Tube defeated. Load the shipment onto the cart.')}
+ }
+ if(phase==='crate'){hint=useHint('crate','LOAD THE ZYE SHIPMENT');if(use&&at('crate'))startEscort()}
+ if(phase==='escort'){
+   const target=['roll','yard','finish'][gateStep],z=loc[target][1],gap=Math.hypot(player.position.x,player.position.z-cart.position.z);
+   if(gap<5.5&&cart.position.z<z)cart.position.z=Math.min(z,cart.position.z+dt*2.25);
+   hint='ESCORT THE SHIPMENT  ·  '+(gap>=5.5?'RETURN TO THE CART':Math.ceil(z-cart.position.z)+'m TO CHECKPOINT')+'  ·  '+enemies.length+' HOSTILES';
+   if(cart.position.z>=z&&enemies.length===0){
+    if(gateStep===2){finish(true);hint='SHIPMENT SECURED';}
+    else{gateStep++;setBeacon(['roll','yard','finish'][gateStep]);sendEnemies(gateStep===1?[[-4.4,-12],[4.1,-16,1],[-3.4,-4,1],[4.2,3],[-4.7,5,1]]:[[-4.2,7,1],[4.2,9],[-4.3,17,1],[3.9,19],[-4.0,26],[4.1,28,1]]);message('Checkpoint clear. Keep the cart moving.')}
+   }
  }
  if($('objective').textContent!==hint)$('objective').textContent=hint;
 }
+const foamRings=[], foamGeo=new T.RingGeometry(1.42,1.63,42);
+function clearFoam(){for(const f of foamRings){scene.remove(f.ring);f.ring.material.dispose()}foamRings.length=0}
+function dropFoam(x,z){
+ const m=new T.MeshBasicMaterial({color:0x8efaff,transparent:true,opacity:.8,side:T.DoubleSide,depthWrite:false});
+ const ring=new T.Mesh(foamGeo,m);ring.rotation.x=-Math.PI/2;ring.position.set(x,.07,z);scene.add(ring);foamRings.push({ring,time:1.08});
+}
+function tickFoam(dt){
+ for(let i=foamRings.length-1;i>=0;i--){const f=foamRings[i];f.time-=dt;f.ring.material.opacity=.48+.40*Math.sin(f.time*17)**2;if(f.time>0)continue;
+ if(Math.hypot(player.position.x-f.ring.position.x,player.position.z-f.ring.position.z)<1.65&&player.position.y<.65){hp-=15;sfx('hurt')}
+ burst(f.ring.position.clone().add(new T.Vector3(0,.1,0)),true,false);scene.remove(f.ring);f.ring.material.dispose();foamRings.splice(i,1);
+ }
+}
+function walkEnemy(en,d,dt,radius){
+ const at=en.g.position, initial=at.clone();let stepDir=d;
+ if(en.escape){stepDir=en.escape.clone().sub(at);stepDir.y=0;if(stepDir.lengthSq()<.25){en.escape=null;stepDir=d}}
+ moveGround(at,stepDir.clone().normalize().multiplyScalar(dt*en.speed),radius);
+ if(at.distanceToSquared(initial)<.00001){en.blocked+=dt;}else en.blocked=Math.max(0,en.blocked-dt*.45);
+ if(en.blocked>.29){
+  // Try the four expanded corners of the first blocker, choosing the shortest open detour.
+  const goal=at.clone().add(d), far=at.clone().addScaledVector(d.clone().normalize(),1.2);
+  const ob=cover.find(b=>far.x>b.min.x-radius&&far.x<b.max.x+radius&&far.z>b.min.z-radius&&far.z<b.max.z+radius&&b.max.y>.12);
+  const gap=radius+.75;
+  const safe=p=>Math.abs(p.x)<9.65&&Math.abs(p.z)<43.8&&!cover.some(b=>p.x>b.min.x-radius&&p.x<b.max.x+radius&&p.z>b.min.z-radius&&p.z<b.max.z+radius&&b.max.y>.12);
+  let pts=ob?[new T.Vector3(ob.min.x-gap,0,ob.min.z-gap),new T.Vector3(ob.max.x+gap,0,ob.min.z-gap),new T.Vector3(ob.min.x-gap,0,ob.max.z+gap),new T.Vector3(ob.max.x+gap,0,ob.max.z+gap)]:[new T.Vector3(at.x+1.8,0,at.z),new T.Vector3(at.x-1.8,0,at.z)];
+  const ray=new T.Ray(at.clone().setY(.4),new T.Vector3());
+  pts=pts.filter(q=>{if(!safe(q)||q.distanceToSquared(at)<.5)return false;ray.direction.copy(q).sub(at).normalize();ray.direction.y=0;return wallDistance(ray)>q.distanceTo(at)-.3});
+  pts.sort((u,v)=>u.distanceTo(at)+u.distanceTo(goal)-v.distanceTo(at)-v.distanceTo(goal));
+  if(pts.length)en.escape=pts[0];
+  if(en.blocked>3&&safe(new T.Vector3(0,0,at.z))){at.x=0;en.blocked=0;en.escape=null;}
+ }
+}
 function removeEnemy(e){const rig=e.g.userData.rig;if(rig){rig.mixer.stopAllAction();rig.mixer.uncacheRoot(rig.model);rig.model.traverse(o=>{if(o.isSkinnedMesh)o.skeleton.dispose()});e.g.remove(rig.model)}e.g.traverse(o=>{if(o.isMesh)o.geometry.dispose()});e.g.userData.ring?.material.dispose();scene.remove(e.g)}
-function reset(){scoreTimer=.25;scoreBeat=0;dogBark=0;stepTimer=groanTimer=hurtTimer=0;enemies.forEach(removeEnemy);enemies=[];player.position.set(0,0,35);dog.position.set(1.6,0,36.4);yaw=0;pitch=-.075;vy=0;hp=100;lastHp=100;hitPulse=hurtPulse=0;phase='fight';victoryCrate.visible=false;beacon.visible=false;equipped=0;mags=gear.map(g=>g.capacity);ammo=mags[0];wave=kills=shots=hits=elapsed=0;heal=2;pickups.forEach(removeCharge);pickups=[];clearBurst();addCharge(-2,25);addCharge(3.3,-16);addCharge(-3.1,13);command=cool=reload=flash=0;pendingShot=false;ended=false;started=true;spawn()}
-function finish(win){sfx(win?'win':'lose');setAmbience(false);ended=true;active=false;trigger=false;if(document.pointerLockElement)document.exitPointerLock();$('screen').hidden=false;$('screen').dataset.state=win?'victory':'defeat';$('title').textContent=win?'Shipment secured.':'Mission failed.';$('story').textContent=win?'MISSION COMPLETE — You recovered ZYE! Kills: '+kills+' · Accuracy: '+Math.round(hits/Math.max(1,shots)*100)+'% · Time: '+Math.round(elapsed)+'s. The boss is fictional. No physical reward or redemption.':'Mission failed. Your companion is safe. Try again.';$('start').textContent='Play again';chooseDentist.disabled=false;if(win){const brand=document.createElement('div');brand.id='reveal';brand.className='reveal';brand.innerHTML='ZYE<small>ORAL CARE · TOOTHPASTE</small>';$('screen').insertBefore(brand,$('story'));const care=document.createElement('p');care.id='care';care.innerHTML='General oral-care guidance, not a product claim: the <a style="padding:0;background:transparent;color:#c5f3df;font:inherit;text-decoration:underline" href="https://www.ada.org/resources/ada-library/oral-health-topics/home-care" target="_blank" rel="noopener noreferrer">American Dental Association</a> recommends brushing twice daily for two minutes with fluoride toothpaste.';$('screen').insertBefore(care,$('start'));let a=document.createElement('a');a.id='shop';a.href='https://zyeoralcare.com/';a.target='_blank';a.rel='noopener';a.textContent='Discover ZYE toothpaste';$('screen').insertBefore(a,$('care'))}}
-$('start').disabled=false;$('start').textContent='Start mission';$('start').onclick=()=>{initAudio();if(master)master.gain.value=muted?0:.65;$('error').textContent='';try{Promise.resolve(renderer.domElement.requestPointerLock()).catch(lockError)}catch{lockError()}};document.addEventListener('pointerlockchange',()=>{const locked=document.pointerLockElement===renderer.domElement;if(locked&&(!started||ended)){$('shop')?.remove();$('reveal')?.remove();$('care')?.remove();$('title').innerHTML='THE LAST<br>BRUSH.';$('screen').dataset.state='playing';chooseDentist.disabled=true;applyDentist();reset()}active=locked&&!ended;$('screen').hidden=active;setAmbience(active);if(!active&&!ended){keys.clear();trigger=aim=pendingShot=false;$('start').textContent='Resume mission';$('story').textContent='Paused. Resume when ready.'}});function lockError(){$('error').textContent='Mouse capture unavailable. Open the game in its own desktop Chrome, Edge, or Firefox tab and try again.'}document.addEventListener('pointerlockerror',lockError);document.addEventListener('mousemove',e=>{if(active){yaw-=e.movementX*.0025;pitch=T.MathUtils.clamp(pitch-e.movementY*.002,-.65,.55)}});addEventListener('keydown',e=>{if(!active)return;keys.add(e.code);if(e.code==='Space'){e.preventDefault();if(player.position.y<.01){vy=6;sfx('jump')}}if(e.code==='KeyR'&&!e.repeat)startReload();if(!e.repeat&&/^Digit[123]$/.test(e.code))selectGear(Number(e.code.slice(-1))-1);if(e.code==='KeyQ'&&!e.repeat&&heal&&hp<100){heal--;hp=Math.min(100,hp+40);sfx('heal');message('ZYE CHARGE USED · HEALTH RESTORED IN GAME')}if(e.code==='KeyF'&&!e.repeat){command=5;dogBark=1.05;sfx('bark',spatial(dog.position))}});addEventListener('keyup',e=>keys.delete(e.code));addEventListener('contextmenu',e=>e.preventDefault());addEventListener('mousedown',e=>{if(active){if(e.button===0)trigger=pendingShot=true;if(e.button===2)aim=true}});addEventListener('mouseup',e=>{if(e.button===0)trigger=false;if(e.button===2)aim=false});addEventListener('blur',()=>{keys.clear();trigger=aim=pendingShot=false;if(active)document.exitPointerLock()});
+function reset(){scoreTimer=.25;scoreBeat=0;dogBark=0;stepTimer=groanTimer=hurtTimer=0;enemies.forEach(removeEnemy);enemies=[];player.position.set(0,0,35);dog.position.set(1.6,0,36.4);yaw=0;pitch=-.075;vy=0;hp=100;lastHp=100;hitPulse=hurtPulse=0;phase='fight';cart.visible=false;crates.forEach(g=>g.visible=false);beacon.visible=false;step=cellCount=relayCharge=gateStep=bossShield=0;interaction=false;bossLastStand=false;clearFoam();equipped=0;mags=gear.map(g=>g.capacity);ammo=mags[0];wave=kills=shots=hits=elapsed=0;heal=2;pickups.forEach(removeCharge);pickups=[];clearBurst();addCharge(-2,25);addCharge(3.3,-16);addCharge(-3.1,13);command=cool=reload=flash=0;pendingShot=false;ended=false;started=true;spawn()}
+function finish(win){sfx(win?'win':'lose');setAmbience(false);ended=true;active=false;trigger=false;if(document.pointerLockElement)document.exitPointerLock();$('screen').hidden=false;$('screen').dataset.state=win?'victory':'defeat';$('title').textContent=win?'Shipment secured.':'Mission failed.';$('story').textContent=win?'MISSION COMPLETE — You recovered ZYE! Kills: '+kills+' · Accuracy: '+Math.round(hits/Math.max(1,shots)*100)+'% · Time: '+Math.round(elapsed)+'s. The boss is fictional. No physical reward or redemption.':'Mission failed. Your companion is safe. Try again.';$('start').textContent='Play again';chooseDentist.disabled=false;if(win){const brand=document.createElement('div');brand.id='reveal';brand.className='reveal';brand.innerHTML='<div class="productReveal"><svg viewBox="0 0 60 110" role="img" aria-label="Illustrated ZYE toothpaste tube"><path fill="#c8f3df" d="M11 6h38l-6 80H17z"/><path fill="#468a73" d="M13 12h34l-1 15H14z"/><path fill="#0d3f37" d="M17 64h26l-2 24H19z"/><rect x="18" y="87" width="24" height="17" rx="3" fill="#8cd5b8"/><text x="30" y="53" text-anchor="middle" font-size="13" font-weight="900" fill="#133a32">ZYE</text></svg><span>ZYE<small>ORAL CARE · TOOTHPASTE</small></span></div>';$('screen').insertBefore(brand,$('story'));const care=document.createElement('p');care.id='care';care.innerHTML='General oral-care guidance, not a product claim: the <a style="padding:0;background:transparent;color:#c5f3df;font:inherit;text-decoration:underline" href="https://www.ada.org/resources/ada-library/oral-health-topics/home-care" target="_blank" rel="noopener noreferrer">American Dental Association</a> recommends brushing twice daily for two minutes with fluoride toothpaste.';$('screen').insertBefore(care,$('start'));let a=document.createElement('a');a.id='shop';a.href='https://zyeoralcare.com/';a.target='_blank';a.rel='noopener';a.textContent='Discover ZYE toothpaste';$('screen').insertBefore(a,$('care'))}}
+$('start').disabled=false;$('start').textContent='Start mission';$('start').onclick=()=>{initAudio();if(master)master.gain.value=muted?0:.65;$('error').textContent='';try{Promise.resolve(renderer.domElement.requestPointerLock()).catch(lockError)}catch{lockError()}};document.addEventListener('pointerlockchange',()=>{const locked=document.pointerLockElement===renderer.domElement;if(locked&&(!started||ended)){$('shop')?.remove();$('reveal')?.remove();$('care')?.remove();$('title').innerHTML='THE LAST<br>BRUSH.';$('screen').dataset.state='playing';chooseDentist.disabled=true;applyDentist();reset()}active=locked&&!ended;$('screen').hidden=active;setAmbience(active);if(!active&&!ended){keys.clear();trigger=aim=pendingShot=false;$('start').textContent='Resume mission';$('story').textContent='Paused. Resume when ready.'}});function lockError(){$('error').textContent='Mouse capture unavailable. Open the game in its own desktop Chrome, Edge, or Firefox tab and try again.'}document.addEventListener('pointerlockerror',lockError);document.addEventListener('mousemove',e=>{if(active){yaw-=e.movementX*.0025;pitch=T.MathUtils.clamp(pitch-e.movementY*.002,-.65,.55)}});addEventListener('keydown',e=>{if(!active)return;keys.add(e.code);if(e.code==='Space'){e.preventDefault();if(player.position.y<.01){vy=6;sfx('jump')}}if(e.code==='KeyR'&&!e.repeat)startReload();if(e.code==='KeyE'&&!e.repeat){interaction=true;}if(!e.repeat&&/^Digit[123]$/.test(e.code))selectGear(Number(e.code.slice(-1))-1);if(e.code==='KeyQ'&&!e.repeat&&heal&&hp<100){heal--;hp=Math.min(100,hp+40);sfx('heal');message('ZYE CHARGE USED · HEALTH RESTORED IN GAME')}if(e.code==='KeyF'&&!e.repeat){command=5;dogBark=1.05;sfx('bark',spatial(dog.position))}});addEventListener('keyup',e=>keys.delete(e.code));addEventListener('contextmenu',e=>e.preventDefault());addEventListener('mousedown',e=>{if(active){if(e.button===0)trigger=pendingShot=true;if(e.button===2)aim=true}});addEventListener('mouseup',e=>{if(e.button===0)trigger=false;if(e.button===2)aim=false});addEventListener('blur',()=>{keys.clear();trigger=aim=pendingShot=false;if(active)document.exitPointerLock()});
 const shotRay=new T.Raycaster(), shotCursor=new T.Vector2();
 function shoot(){
  if(cool||reload)return;if(!ammo){startReload();return}
@@ -371,20 +460,20 @@ function shoot(){
      limit=d;target=en;
    }
    if(!target)continue;
-   target.hp-=g.damage;if(!landed){sfx('hit',spatial(target.g.position));if(target.hp>0)burst(target.g.position.clone().add(new T.Vector3(0,1.24,0)),target.boss)}landed=true;
+   if(target.boss&&bossShield>0){if(!landed)tone(310,.13,.09,190,'triangle');landed=true;continue}target.hp-=g.damage;if(!landed){sfx('hit',spatial(target.g.position));if(target.hp>0)burst(target.g.position.clone().add(new T.Vector3(0,1.24,0)),target.boss)}landed=true;
  }
  if(landed){hits++;hitPulse=.16;hitFinish=enemies.some(e=>e.hp<=0)}
 }
 const portraitLight=new T.PointLight(0xffe6c7,12,4.5,2);portraitLight.position.set(.65,1.95,36.9);scene.add(portraitLight);
 let clock=new T.Clock(),light=new T.PointLight(0xffb66c,0,7);scene.add(light);function loop(){requestAnimationFrame(loop);portraitLight.visible=!started;let dt=Math.min(clock.getDelta(),.05);if(active){scoreTimer-=dt;if(scoreTimer<=0){scoreTimer=2.9;const base=[55,55,49,52][scoreBeat++%4];tone(base,2.5,.045,base,'sine');tone(base*1.5,2.3,.016,base*1.5,'triangle',.17)}dogBark=Math.max(0,dogBark-dt);elapsed+=dt;stepTimer-=dt;groanTimer-=dt;hurtTimer-=dt;cool=Math.max(0,cool-dt);flash=Math.max(0,flash-dt);command=Math.max(0,command-dt);if(reload){reload=Math.max(0,reload-dt);if(!reload){ammo=gear[equipped].capacity;mags[equipped]=ammo}}
-let f=new T.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),r=new T.Vector3(Math.cos(yaw),0,-Math.sin(yaw)),v=new T.Vector3();if(keys.has('KeyW'))v.add(f);if(keys.has('KeyS'))v.sub(f);if(keys.has('KeyD'))v.add(r);if(keys.has('KeyA'))v.sub(r);if(v.lengthSq())v.normalize().multiplyScalar(dt*((keys.has('ShiftLeft')||keys.has('ShiftRight'))?7:4));moveGround(player.position,v,.41);collectCharges();player.position.x=T.MathUtils.clamp(player.position.x,-10,10);player.position.z=T.MathUtils.clamp(player.position.z,-44,44);player.rotation.y=yaw+Math.PI;vy-=14*dt;player.position.y=Math.max(0,player.position.y+vy*dt);if(!player.position.y){if(vy<-3)sfx('land');vy=0;if(v.lengthSq()>.00001&&stepTimer<=0){sfx('step');stepTimer=keys.has('ShiftLeft')?.28:.43}}player.userData.legs.forEach((l,i)=>l.rotation.x=Math.sin(elapsed*12+i*Math.PI)*Math.min(1,v.length()*5));rigMotion(player,v.lengthSq()>.00001?(keys.has('ShiftLeft')?'run':'walk'):'idle',dt);
-let near=enemies.reduce((a,b)=>!a||b.g.position.distanceTo(dog.position)<a.g.position.distanceTo(dog.position)?b:a,null),target=player.position.clone().addScaledVector(r,1.7).addScaledVector(f,-1.4);if(command&&near)target=near.g.position;target.y=0;let dv=target.clone().sub(dog.position),dist=dv.length();if(dist>.35){steer(dog.position,dv.normalize().multiplyScalar(Math.min(dt*(command?7:5),dist)),.30);dog.rotation.y=Math.atan2(dv.x,dv.z)}dogLegs.forEach((l,i)=>l.rotation.x=dist>.35?Math.sin(elapsed*17+(i%2)*Math.PI)*.6:0);if(near&&near.g.position.distanceTo(dog.position)<1.4)near.hp-=dt*(command?4:1.2);tail.rotation.y=Math.sin(elapsed*12)*.45;if(dogMixer){animateDog(dogBark>0?'Bark':dist>.35?(command?'Run':'Trot'):'Idle');dogMixer.update(dt)}
-if(near&&groanTimer<=0){sfx('groan',spatial(near.g.position));groanTimer=1.8+Math.random()*2}for(let en of enemies){let d=player.position.clone().sub(en.g.position);d.y=0;let len=d.length();en.g.rotation.y=Math.atan2(d.x,d.z);if(en.boss){const bits=en.g.userData;bits.ring.visible=en.windup>0;bits.ring.material.opacity=.34+.52*(1-en.windup);bits.body.position.y=.02+Math.sin(elapsed*4)*.08;bits.body.rotation.z=en.windup>0?Math.sin(elapsed*20)*.06:Math.sin(elapsed*3)*.04;if(en.windup>0){en.windup=Math.max(0,en.windup-dt);en.g.userData.arms.forEach(a=>a.rotation.x=-2.5);if(!en.windup){en.recover=1.5;if(len<3&&player.position.y<1.35){hp-=30;sfx('hurt')}message('The Runaway Tube is recovering. Find an opening.')}}else if(en.recover>0){en.recover=Math.max(0,en.recover-dt);en.g.userData.arms.forEach(a=>a.rotation.x=-.55)}else if(len<2.6){en.windup=.95;sfx('groan',spatial(en.g.position));message('RUNAWAY TUBE WINDUP — leave the ring!')}else steer(en.g.position,d.normalize().multiplyScalar(dt*en.speed),.55)}else if(len>1.25){steer(en.g.position,d.normalize().multiplyScalar(dt*en.speed),.28)}else if(player.position.y<1.5){hp-=dt*6;if(hurtTimer<=0){sfx('hurt');hurtTimer=.65}}en.g.userData.legs.forEach((l,i)=>l.rotation.x=Math.sin(elapsed*8+i*Math.PI)*.6);rigMotion(en.g,en.boss?(en.windup?'attack':en.recover?'idle':'walk'):len<1.3?'attack':'walk',dt)}
+const sprinting=keys.has('ShiftLeft')||keys.has('ShiftRight');let f=new T.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),r=new T.Vector3(Math.cos(yaw),0,-Math.sin(yaw)),v=new T.Vector3();if(keys.has('KeyW'))v.add(f);if(keys.has('KeyS'))v.sub(f);if(keys.has('KeyD'))v.add(r);if(keys.has('KeyA'))v.sub(r);if(v.lengthSq())v.normalize().multiplyScalar(dt*(sprinting?7:4));moveGround(player.position,v,.41);collectCharges();player.position.x=T.MathUtils.clamp(player.position.x,-10,10);player.position.z=T.MathUtils.clamp(player.position.z,-44,44);player.rotation.y=yaw+Math.PI;vy-=14*dt;player.position.y=Math.max(0,player.position.y+vy*dt);if(!player.position.y){if(vy<-3)sfx('land');vy=0;if(v.lengthSq()>.00001&&stepTimer<=0){sfx('step');stepTimer=sprinting?.28:.43}}player.userData.legs.forEach((l,i)=>l.rotation.x=Math.sin(elapsed*12+i*Math.PI)*Math.min(1,v.length()*5));rigMotion(player,v.lengthSq()>.00001?(sprinting?'run':'walk'):'idle',dt);
+let near=enemies.reduce((a,b)=>!a||b.g.position.distanceTo(dog.position)<a.g.position.distanceTo(dog.position)?b:a,null),target=player.position.clone().addScaledVector(r,1.7).addScaledVector(f,-1.4);if(command&&near)target=near.g.position;target.y=0;let dv=target.clone().sub(dog.position),dist=dv.length();if(dist>.35){steer(dog.position,dv.normalize().multiplyScalar(Math.min(dt*(command?7:5),dist)),.30);dog.rotation.y=Math.atan2(dv.x,dv.z)}dogLegs.forEach((l,i)=>l.rotation.x=dist>.35?Math.sin(elapsed*17+(i%2)*Math.PI)*.6:0);if(near&&near.g.position.distanceTo(dog.position)<1.4&&(!near.boss||bossShield===0))near.hp-=dt*(command?4:1.2);tail.rotation.y=Math.sin(elapsed*12)*.45;if(dogMixer){animateDog(dogBark>0?'Bark':dist>.35?(command?'Run':'Trot'):'Idle');dogMixer.update(dt)}
+if(near&&groanTimer<=0){sfx('groan',spatial(near.g.position));groanTimer=1.8+Math.random()*2}for(let en of enemies){let d=player.position.clone().sub(en.g.position);d.y=0;let len=d.length();en.g.rotation.y=Math.atan2(d.x,d.z);if(en.boss){en.foam-=dt;if(en.foam<=0){en.foam=bossLastStand?2.15:3.3;dropFoam(player.position.x,player.position.z);if(bossLastStand)dropFoam(player.position.x+1.35,player.position.z+1.25);sfx('groan',spatial(en.g.position))}const bits=en.g.userData;bits.ring.visible=en.windup>0;bits.ring.material.opacity=.34+.52*(1-en.windup);bits.body.position.y=.02+Math.sin(elapsed*4)*.08;bits.body.rotation.z=en.windup>0?Math.sin(elapsed*20)*.06:Math.sin(elapsed*3)*.04;if(en.windup>0){en.windup=Math.max(0,en.windup-dt);en.g.userData.arms.forEach(a=>a.rotation.x=-2.5);if(!en.windup){en.recover=1.5;if(len<3&&player.position.y<1.35){hp-=30;sfx('hurt')}message('The Runaway Tube is recovering. Find an opening.')}}else if(en.recover>0){en.recover=Math.max(0,en.recover-dt);en.g.userData.arms.forEach(a=>a.rotation.x=-.55)}else if(len<2.6){en.windup=.95;sfx('groan',spatial(en.g.position));message('RUNAWAY TUBE WINDUP — leave the ring!')}else walkEnemy(en,d,dt,.55)}else if(len>1.25){walkEnemy(en,d,dt,.28)}else if(player.position.y<1.5){hp-=dt*6;if(hurtTimer<=0){sfx('hurt');hurtTimer=.65}}en.g.userData.legs.forEach((l,i)=>l.rotation.x=Math.sin(elapsed*8+i*Math.PI)*.6);rigMotion(en.g,en.boss?(en.windup?'attack':en.recover?'idle':'walk'):len<1.3?'attack':en.fast?'run':'walk',dt)}
 camera.position.copy(player.position).addScaledVector(f,aim?-2.1:-4).addScaledVector(r,.85).add(new T.Vector3(0,aim?1.8:2.5,0));camera.lookAt(camera.position.clone().addScaledVector(f,10).add(new T.Vector3(0,Math.tan(pitch)*10,0)));const pivot=player.position.clone().add(new T.Vector3(0,1.64,0)), offset=camera.position.clone().sub(pivot);const cameraRay=new T.Ray(pivot,offset.clone().normalize());const wall=wallDistance(cameraRay);if(wall<offset.length()){camera.position.copy(pivot).addScaledVector(cameraRay.direction,Math.max(.05,wall-.12));camera.lookAt(camera.position.clone().addScaledVector(f,10).add(new T.Vector3(0,Math.tan(pitch)*10,0)))}const fov=aim?45:65;if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix()}camera.updateMatrixWorld();if(trigger||pendingShot){pendingShot=false;shoot()}
 enemies=enemies.filter(en=>{if(en.hp>0)return true;burst(en.g.position.clone().add(new T.Vector3(0,en.boss?1.64:1.25,0)),en.boss,true);removeEnemy(en);kills++;sfx('kill',spatial(en.g.position));return false});if(hp<lastHp){hurtPulse=Math.min(1,hurtPulse+(lastHp-hp)*.07+.17)}lastHp=hp;
  hitPulse=Math.max(0,hitPulse-dt);hurtPulse=Math.max(0,hurtPulse-dt*1.7);
  $('cross').className=hitPulse>0?(hitFinish?'finish':'hit'):'';$('damageShade').style.opacity=String(hurtPulse);
- tickMission(dt);const summary='HP '+Math.max(0,Math.ceil(hp))+'  ·  ['+(equipped+1)+'] '+gear[equipped].label+' '+(reload?'RELOADING':ammo+'/'+gear[equipped].capacity)+'  ·  WAVE '+wave+'/3  ·  KILLS '+kills+'  ·  ZYE '+heal+'/'+MAX_CHARGES+' [Q]';if($('stats').textContent!==summary)$('stats').textContent=summary;light.position.copy(player.position).add(new T.Vector3(0,1.5,0)).addScaledVector(f,1);light.intensity=flash?20:0;
-}else if(!started){const turn=performance.now()*.00022;camera.position.set(.70+Math.sin(turn)*.23,1.68,37.50+Math.cos(turn)*.12);camera.lookAt(-.82,1.26,35);dogMixer?.update(dt);rigMotion(player,'idle',dt)}else if(ended&&$('screen').dataset.state==='victory'){const turn=performance.now()*.00025;camera.position.copy(player.position).add(new T.Vector3(4+Math.sin(turn),2.2,6+Math.cos(turn)));camera.lookAt(player.position.clone().add(new T.Vector3(-1,1.1,-1)));dogMixer?.update(dt);rigMotion(player,'idle',dt)}if(active||ended)drawEffect(dt);renderer.render(scene,camera)}setQuality($('quality').value);player.position.set(0,0,35);dog.position.set(1.6,0,36.4);void loadCast();loop();addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()});
+ tickFoam(dt);tickMission(dt);const summary='HP '+Math.max(0,Math.ceil(hp))+'  ·  ['+(equipped+1)+'] '+gear[equipped].label+' '+(reload?'RELOADING':ammo+'/'+gear[equipped].capacity)+'  ·  WAVE '+wave+'/3  ·  KILLS '+kills+'  ·  ZYE '+heal+'/'+MAX_CHARGES+' [Q]';if($('stats').textContent!==summary)$('stats').textContent=summary;light.position.copy(player.position).add(new T.Vector3(0,1.5,0)).addScaledVector(f,1);light.intensity=flash?20:0;
+}else if(!started){const turn=performance.now()*.00022;camera.position.set(.70+Math.sin(turn)*.23,1.68,37.50+Math.cos(turn)*.12);camera.lookAt(-.82,1.26,35);dogMixer?.update(dt);rigMotion(player,'idle',dt)}else if(ended&&$('screen').dataset.state==='victory'){const turn=performance.now()*.00025;camera.position.copy(player.position).add(new T.Vector3(4+Math.sin(turn),2.2,6+Math.cos(turn)));camera.lookAt(player.position.clone().add(new T.Vector3(-1,1.1,-1)));dogMixer?.update(dt);rigMotion(player,'idle',dt)}if(active||ended)drawEffect(dt);renderer.render(scene,camera)}setQuality($('quality').value);player.position.set(0,0,35);dog.position.set(1.6,0,36.4);void loadCast();decorateStreet();void addDetailedCars();loop();addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();if(started&&!active&&!ended)renderer.render(scene,camera)});
 }catch(e){$('error').textContent='Unable to load the 3D engine: '+e.message;$('start').textContent='Reload page';$('start').disabled=false;$('start').onclick=()=>location.reload()}
 </script></body></html>
