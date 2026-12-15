@@ -1,0 +1,12 @@
+# Development log
+
+## December 14 — vertical-slice development
+- Audited the public Pages build and the four-commit baseline. Baseline uses geometry primitives for the player, zombies and environment, three waves, and synthesized effects. The final wave was a scaled-up zombie without an encounter mechanic.
+- Batched static facade and street detail, added Low/Balanced/High graphics settings, cover collision and occlusion, enemy mesh disposal, guarded pointer lock, and a telegraphed Warden attack with a recovery window. Victory reveals the ZYE brand; general ADA guidance is explicitly separate from product claims. No actual reward fulfillment.
+- Downloaded and inspected the 4,146,744-byte German Shepherd GLB: GLB v2; Idle, Walk, Trot, Run, Sit and Bark clips. Updated setup to vendor the approved dog asset and Three.js with checksum checks before deployment. Credit is in ASSET_CREDITS.md.
+- Remaining release gates: image and gameplay review, full start-to-victory and defeat/replay path, audible browser verification, and peak-wave physical-desktop FPS. No claim of photorealism. Founder likeness is intentionally not used without explicit permission and approved references. Improve navigation around cover, character assets, lighting, soundtrack, scene pacing, and opening and victory cinematics before final release. 
+- Further asset candidates (not used yet): [Poly Haven asphalt](https://polyhaven.com/a/asphalt_01), [abandoned parking HDRI](https://polyhaven.com/a/abandoned_parking), [Kenney city kit](https://kenney.nl/assets/city-kit-industrial) and [Polyyai zombie pack](https://polyyai.itch.io/3d-zombies-pack).
+- References: [Three.js instancing](https://threejs.org/docs/#api/en/objects/InstancedMesh), [MDN WebGL best practices](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices), [MDN Pointer Lock](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_Lock_API), [ADA home care](https://www.ada.org/resources/ada-library/oral-health-topics/home-care). X anecdotes already in DESIGN.md are not performance evidence.
+
+### Checks completed
+- Node parsed the module. Chromium/WebGL smoke at 1280×720 with software rendering: all vendor and dog requests returned 200; Start/Pointer Lock, input events, shot/ammo, manual reload, mute, Low setting and pause passed with no uncaught errors or failed requests. Screenshot reviewed: visible HUD and city; the visible geometry still reads as a prototype. No sound was audited by ear; no performance claims from software rendering.
