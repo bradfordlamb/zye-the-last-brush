@@ -19,3 +19,5 @@ surface=https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_01
 fetch "$surface/asphalt_01_diff_1k.jpg" assets/asphalt-diff.jpg 99b6f6bdfbd09279f3f550ac9593336df541aa2319537566eeb3e737d8512010
 fetch "$surface/asphalt_01_nor_gl_1k.jpg" assets/asphalt-nor_gl.jpg b745fd20cfb775ae907786ff0ffe200cedf73f3a6ef4e60c637b85b08e0a4f9a
 fetch "$surface/asphalt_01_rough_1k.jpg" assets/asphalt-rough.jpg 147891957807bb03cc565c9daa8a16a4af7713449a0f475c638f78f833ad0646
+
+fetch "https://vinish-models.pages.dev/doctors-and-nurses/female-surgeon.glb" assets/female-surgeon.glb 3858ee6b85997db518d1ae8005515a64e99c6d081b891e28f3ed10ffc53b6158
