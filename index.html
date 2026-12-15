@@ -17,7 +17,7 @@ try{
 const T=await import('three');
 const scene=new T.Scene(), sky=0x788592;scene.background=new T.Color(sky);scene.fog=new T.FogExp2(sky,.018);
 const skyCanvas=document.createElement('canvas');skyCanvas.width=512;skyCanvas.height=256;const sk=skyCanvas.getContext('2d'), grad=sk.createLinearGradient(0,0,0,256);grad.addColorStop(0,'#151e36');grad.addColorStop(.40,'#445a75');grad.addColorStop(.53,'#ad9a8c');grad.addColorStop(.60,'#788592');grad.addColorStop(1,'#424b61');sk.fillStyle=grad;sk.fillRect(0,0,512,256);const skyline=new T.CanvasTexture(skyCanvas);skyline.mapping=T.EquirectangularReflectionMapping;skyline.colorSpace=T.SRGBColorSpace;scene.background=skyline;
-const camera=new T.PerspectiveCamera(65,innerWidth/innerHeight,.1,180),renderer=new T.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;document.body.prepend(renderer.domElement);
+const camera=new T.PerspectiveCamera(65,innerWidth/innerHeight,.1,260),renderer=new T.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;document.body.prepend(renderer.domElement);
 const hemi=new T.HemisphereLight(0xc4d8ff,0x392e36,.9);scene.add(hemi);try{const pm=new T.PMREMGenerator(renderer);scene.environment=pm.fromEquirectangular(skyline).texture;scene.environmentIntensity=.75;pm.dispose()}catch{hemi.intensity=1.55}const sun=new T.DirectionalLight(0xffcfa4,3.15);sun.position.set(-18,30,12);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-45,right:45,top:45,bottom:-45});sun.shadow.bias=-.0004;sun.shadow.normalBias=.025;scene.add(sun);
 const quality={low:[.8,0,true],balanced:[1,1024,true],high:[1.5,2048,false]};
 function setQuality(value){const [cap,shadow]=quality[value]||quality.balanced; renderer.setPixelRatio(Math.min(devicePixelRatio,cap)); renderer.shadowMap.enabled=!!shadow; sun.castShadow=!!shadow;
@@ -102,7 +102,7 @@ for(let z=-45;z<=45;z+=10){
 function sign(text,x,y,z){let c=document.createElement('canvas');c.width=512;c.height=128;let d=c.getContext('2d');d.fillStyle='#d5f1df';d.fillRect(0,0,512,128);d.fillStyle='#163e34';d.font='bold 52px sans-serif';d.textAlign='center';d.fillText(text,256,82);let m=new T.Mesh(new T.PlaneGeometry(7,1.75),new T.MeshStandardMaterial({map:new T.CanvasTexture(c)}));m.position.set(x,y,z);scene.add(m)}
 const zyeWall=solid(14,5,1,0x253c36,0,2.5,-48);
 // Backdrop blocks past both ends of the street so the city does not stop at open sky.
-for(const [x,z,w,h,d] of [[-14,-60,22,28,8],[12,-62,20,36,8],[0,-70,30,44,8],[-13,58,22,30,8],[13,60,20,24,8],[0,68,30,40,8]]){const b=box(w,h,d,0x6c6a6a,x,h/2,z);b.material=b.material.clone();buildings.push({mesh:b,h,st:true,dep:false,end:true,w})}sign('ZYE • ORAL CARE',0,3.5,-47.45);
+for(const [x,z,w,h,d] of [[-16,-74,24,22,8],[14,-78,22,29,8],[-1,-90,34,34,8],[-15,72,24,24,8],[15,76,22,19,8],[0,88,34,31,8]]){const b=box(w,h,d,0x6c6a6a,x,h/2,z);b.material=b.material.clone();buildings.push({mesh:b,h,st:true,dep:false,end:true,w})}sign('ZYE • ORAL CARE',0,3.5,-47.45);
 for(let i=0;i<80;i++){let x=(rnd()>.5?1:-1)*(9+rnd()*2),z=rnd()*90-45;detail(.2+rnd()*.7,.1+rnd()*.4,.2+rnd()*.7,0x5c615e,x,.15,z,rnd()*6)}
 for(const [x,z] of [[-6,-15],[6,-28],[-6,17],[6,29]]){solid(2.6,1.25,1.25,0x34413a,x,.625,z);detail(2.7,.11,1.32,0x697361,x,1.27,z)}
 function vehicle(x,z,c){
@@ -152,7 +152,7 @@ for(const x of [-5.9,5.9])for(const z of [-25,-37]){solid(.63,1,.63,0x3a4873,x,.
  {const c=document.createElement('canvas');c.width=c.height=1024;const d=c.getContext('2d');d.fillStyle='#fff';d.fillRect(0,0,1024,1024);
   for(let i=0;i<140;i++){const x=rnd()*1024,y=rnd()*1024,r=10+rnd()*70,g=d.createRadialGradient(x,y,0,x,y,r);const a=.05+rnd()*.14;g.addColorStop(0,`rgba(40,38,36,${a})`);g.addColorStop(1,'rgba(40,38,36,0)');d.fillStyle=g;d.beginPath();d.arc(x,y,r,0,7);d.fill()}
   d.strokeStyle='rgba(30,29,28,.28)';d.lineCap=d.lineJoin='round';for(let i=0;i<70;i++){let x=rnd()*1024,y=rnd()*1024,a=rnd()*6.28;d.lineWidth=.4+rnd()*.8;d.beginPath();d.moveTo(x,y);for(let k=0;k<16;k++){a+=(rnd()-.5)*.9;x+=Math.cos(a)*9;y+=Math.sin(a)*9;d.lineTo(x,y)}d.stroke()}
-  d.fillStyle='rgba(55,55,58,.28)';for(let i=0;i<14;i++){d.save();d.translate(rnd()*1024,rnd()*1024);d.rotate(rnd()*.4-.2);d.fillRect(0,0,60+rnd()*160,30+rnd()*90);d.restore()}
+  d.fillStyle='rgba(55,55,58,.15)';for(let i=0;i<14;i++){d.save();d.translate(rnd()*1024,rnd()*1024);d.rotate(rnd()*.4-.2);d.fillRect(0,0,60+rnd()*160,30+rnd()*90);d.restore()}
   const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(3,3);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;
   const m=new T.Mesh(new T.PlaneGeometry(100,100),new T.MeshBasicMaterial({map:t,transparent:true,blending:T.MultiplyBlending,premultipliedAlpha:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1}));m.rotation.x=-Math.PI/2;m.position.y=-.02;m.renderOrder=1;scene.add(m)}
  const coverMat=mat(0x3a4873);coverMat.color.set(0x8e8b84);coverMat.roughness=.9;mat(0x7590b5).color.set(0x6f6c66);
