@@ -7,3 +7,7 @@
 
 - [Executive Sedan](https://vinish.dev/free-3d-models/realistic-cars) by Vinish, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The High preset shows cloned and resized originals; other presets keep the procedural cover cars.
 - [Concrete Wall 008](https://polyhaven.com/a/concrete_wall_008) and [Brick Wall 001](https://polyhaven.com/a/brick_wall_001), Poly Haven [CC0](https://polyhaven.com/license). Diffuse and normal maps applied to tiled walls; no logos or appropriated product photography.
+- Sky: [Kloofendal 48d Partly Cloudy (Pure Sky)](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky) by Greg Zaal, Poly Haven [CC0](https://polyhaven.com/license); 2K HDR used for the background and image-based lighting, loaded with Three.js r170 RGBELoader (MIT).
+- Facades: [Facade 018 A](https://ambientcg.com/a/Facade018A) and [Facade 020 A](https://ambientcg.com/a/Facade020A), ambientCG [CC0](https://docs.ambientcg.com/license/); 1K colour, normal, roughness and metalness maps.
+- Props from Poly Haven, [CC0](https://polyhaven.com/license): [Street Lamp 01](https://polyhaven.com/a/street_lamp_01), [Utility Box 01](https://polyhaven.com/a/utility_box_01), [Concrete Road Barrier 02](https://polyhaven.com/a/concrete_road_barrier_02), [Covered Car](https://polyhaven.com/a/covered_car) and [Trash Bag](https://polyhaven.com/a/trashbag); 1K glTF, unchanged.
+
