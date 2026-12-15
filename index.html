@@ -145,7 +145,15 @@ for(const x of [-5.9,5.9])for(const z of [-25,-37]){solid(.63,1,.63,0x3a4873,x,.
  for(const [x,z,r] of [[-8.1,-16.5,.2],[8.4,-31.8,-.15],[-8.2,39,.1],[8.5,8.8,0]]){const b=new T.Group();b.position.set(x,0,z);b.rotation.y=r+Math.PI/2;
    const plank=new T.Mesh(new T.BoxGeometry(1.5,.22,.04),plankMat);plank.position.y=.86;plank.castShadow=true;b.add(plank);
    for(const s2 of [-.62,.62])for(const t of [-1,1]){const leg=new T.Mesh(new T.BoxGeometry(.05,.95,.05),mat(0xd8d2c4));leg.position.set(s2,.46,t*.13);leg.rotation.x=-t*.26;leg.castShadow=true;b.add(leg)}scene.add(b)}
- for(const [x,z,c] of [[9.1,24,0x2f5a3c],[-9.1,-3.2,0x2c4a63],[9.1,-23.5,0x5b3b2c],[-9.1,33.5,0x2f5a3c]]){solid(1.1,1.28,1.85,c,x,.64,z);detail(1.18,.07,1.95,0x1b1f21,x,1.3,z,0);detail(.06,.08,1.6,0x9aa0a0,x-Math.sign(x)*.57,1.05,z)}
+ const binTex=(base)=>{const c=document.createElement('canvas');c.width=256;c.height=192;const d=c.getContext('2d');d.fillStyle=base;d.fillRect(0,0,256,192);
+  for(let i=0;i<9;i++){d.fillStyle='rgba(0,0,0,.18)';d.fillRect(i*29+6,0,5,192)}
+  for(let i=0;i<260;i++){const a=rnd()*.22;d.fillStyle=rnd()>.5?`rgba(120,70,30,${a})`:`rgba(10,10,10,${a})`;const x=rnd()*256,y=rnd()*192;d.fillRect(x,y,1+rnd()*3,2+rnd()*22)}
+  const g=d.createLinearGradient(0,120,0,192);g.addColorStop(0,'rgba(60,40,20,0)');g.addColorStop(1,'rgba(50,34,18,.55)');d.fillStyle=g;d.fillRect(0,0,256,192);
+  d.fillStyle='rgba(235,235,225,.75)';d.font='bold 22px sans-serif';d.textAlign='center';d.fillText('WASTE ONLY',128,82);
+  const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t};
+ for(const [x,z,c] of [[9.1,24,'#2c4e37'],[-9.1,-3.2,'#283f55'],[9.1,-23.5,'#4e3426'],[-9.1,33.5,'#2c4e37']]){const bin=solid(1.1,1.28,1.85,0x2f5a3c,x,.64,z);const m=new T.MeshStandardMaterial({map:binTex(c),metalness:.45,roughness:.62});bin.material=m;
+  const lid=box(1.2,.07,1.97,0x17191a,x-Math.sign(x)*.03,1.31,z);lid.rotation.z=Math.sign(x)*.05;
+  detail(.06,.08,1.6,0x9aa0a0,x-Math.sign(x)*.57,1.05,z);for(const dz of [-.75,.75])for(const dx of [-.4,.4]){const w=mesh(new T.CylinderGeometry(.07,.07,.06,10),0x111213,x+dx,.07,z+dz);w.rotation.z=Math.PI/2}}
 
  // Large-scale grime: tar seams, cracks, oil stains and patching multiplied over the asphalt
  // so the road stops reading as one flat tile from a distance.
@@ -167,7 +175,7 @@ for(const x of [-5.9,5.9])for(const z of [-25,-37]){solid(.63,1,.63,0x3a4873,x,.
  const poolMat=streetFx.pool=new T.MeshBasicMaterial({map:poolTex,transparent:true,depthWrite:false,blending:T.AdditiveBlending,polygonOffset:true,polygonOffsetFactor:-2});
  for(const side of [-1,1])for(const z of poles[side]){const g=new T.Mesh(new T.PlaneGeometry(.62,.36),glowMat);g.rotation.x=Math.PI/2;g.position.set(side*10.45,4.635,z);scene.add(g);const pool=new T.Mesh(new T.PlaneGeometry(5,5),poolMat);pool.rotation.x=-Math.PI/2;pool.position.set(side*9.6,-.01,z);scene.add(pool)}
 }
-for(const [z,c] of [[7,0x8a6f48],[-19,0x5e566f],[-41,0x4b7a66]])for(let x=-8;x<=8;x+=1.1)detail(.76,.035,.23,c,x,.026,z,.32);
+for(const [z,c] of [[7,0x8a6f48],[-19,0x5e566f],[-41,0x4b7a66]])for(let x=-8;x<=8;x+=1.1)detail(.76,.008,.23,c,x,.006,z,.32);
 finishDetails();
 function decorateStreet(){
  const t=new T.TextureLoader(),set=(file,slot,group,color)=>{
