@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-mkdir -p vendor/loaders vendor/utils assets
+mkdir -p vendor/loaders vendor/utils vendor/postprocessing vendor/shaders vendor/math assets
 fetch() {
   curl --proto '=https' --fail --silent --show-error --location --retry 3 --max-time 45 "$1" -o "$2"
   printf '%s  %s\n' "$3" "$2" | sha256sum -c -
@@ -27,3 +27,20 @@ pbr=https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k
 fetch "$pbr/concrete_wall_008/concrete_wall_008_diff_1k.jpg" assets/concrete_wall_008-diff.jpg a203166d280d3cfc6a91bbc9ffdae406eb9555b4a4f658cd92619063eb17c147
 fetch "$pbr/concrete_wall_008/concrete_wall_008_nor_gl_1k.jpg" assets/concrete_wall_008-nor_gl.jpg 83cd3fa2c7cbf4c81402386065daf8fa6f72e1f1f77e02ccb1eedb28496909ae
 fetch "$pbr/brick_wall_001/brick_wall_001_nor_gl_1k.jpg" assets/brick_wall_001-nor_gl.jpg 8afbe3919308b168a6b7235fe7b930f670cfffa1a34de39ee790d55c9d7bda09
+
+# Post-processing (Three.js r170 addons, MIT): ambient occlusion, bloom and output pass.
+jsm="$base/examples/jsm"
+fetch "$jsm/postprocessing/EffectComposer.js" vendor/postprocessing/EffectComposer.js d234e578618fa816955ebdc059c049c577e203e650e33cf22bde3f232c29e669
+fetch "$jsm/postprocessing/GTAOPass.js" vendor/postprocessing/GTAOPass.js 980b036767c439cf2aadd0e869b2e51b2ec00736a75a5ad1bb69dddb03254fe8
+fetch "$jsm/postprocessing/MaskPass.js" vendor/postprocessing/MaskPass.js 328cf7db0da5d9be83ffe39d54b01d5ac1fddf108cc98182ddbb056f5c8b537f
+fetch "$jsm/postprocessing/OutputPass.js" vendor/postprocessing/OutputPass.js 32f879d2179087676631c799857a885586b3cdd13b9731bd3b13f06428bd58b7
+fetch "$jsm/postprocessing/Pass.js" vendor/postprocessing/Pass.js b3c6128340eaa37e40a6a2f1b738e894c855239417d50959759b34a2b5e89f92
+fetch "$jsm/postprocessing/RenderPass.js" vendor/postprocessing/RenderPass.js 6c9b8a539ea16e898f65e4760f14937ef9ea94043bd9842c141e0301f41903e8
+fetch "$jsm/postprocessing/ShaderPass.js" vendor/postprocessing/ShaderPass.js 3b28a1ee27e0eb96c0eab137a1f442ccf127a926904eced2d51e125ec44af781
+fetch "$jsm/postprocessing/UnrealBloomPass.js" vendor/postprocessing/UnrealBloomPass.js 3bd23a1097af75c7002d0ffc21a6c14f45c4dd701dbaf737030dfc61fb7c64d9
+fetch "$jsm/shaders/CopyShader.js" vendor/shaders/CopyShader.js 4e3346db194db56a596cd074e9bdb39fb5eb52040c333e0d29dc4eb1324d3b1d
+fetch "$jsm/shaders/GTAOShader.js" vendor/shaders/GTAOShader.js e1f5dd89bca4ee679a4aca50c3ef3513926be71f6860c38e31a62cc9d7120b39
+fetch "$jsm/shaders/LuminosityHighPassShader.js" vendor/shaders/LuminosityHighPassShader.js 9f4866f9abb2d96fd83eec46ba4bf2165b22155a7a37ff425c0f60eba18007cb
+fetch "$jsm/shaders/OutputShader.js" vendor/shaders/OutputShader.js 4944cecd49c0d4d1520a4d927bde8a590fd43f041ee913252b9451855a01d0f0
+fetch "$jsm/shaders/PoissonDenoiseShader.js" vendor/shaders/PoissonDenoiseShader.js 3dab419b23529f8fd59e2713458502f9f51d2dd3af3e1285dc671fcc451d49fb
+fetch "$jsm/math/SimplexNoise.js" vendor/math/SimplexNoise.js 9b8d541b77b0ddc79afaa6a1de8941452c191b8b9006f04e7b8fc422e2b263f7
